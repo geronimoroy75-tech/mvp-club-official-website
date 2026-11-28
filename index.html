@@ -651,5 +651,14 @@ function toggleMenu() {
   nav.classList.toggle("open");
 }
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/mvp-club-official-website/service-worker.js"
+    );
+  });
+}
+</script>
 </body>
 </html>
