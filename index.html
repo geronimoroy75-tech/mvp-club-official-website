@@ -456,7 +456,103 @@ section {
         grid-template-columns: 1fr;
     }
 }
-footer {
+/* MVP CLUB DISCOVER MODAL */
+.discover-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 25px 15px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.discover-modal.active {
+    display: flex;
+    animation: modalFadeIn .35s ease;
+}
+
+.discover-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #101820;
+    border: 1px solid #D9B45B;
+    border-radius: 18px;
+    padding: 25px;
+    color: #ffffff;
+    text-align: center;
+    animation: modalSlideUp .4s ease;
+}
+
+.discover-modal-content img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.discover-modal-content h2 {
+    color: #D9B45B;
+    margin-bottom: 18px;
+}
+
+.discover-modal-content p {
+    color: #ffffff;
+    line-height: 1.8;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.discover-modal-content .discover-headline {
+    color: #D9B45B;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.discover-modal-content .discover-closing {
+    font-style: italic;
+    color: #D9B45B;
+    text-align: center;
+}
+
+.discover-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: #D9B45B;
+    color: #101820;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+  footer {
   padding: 35px 8%;
   background: #080d12;
   text-align: center;
@@ -849,36 +945,82 @@ footer p {
   </p>
   <div class="discover-gallery">
 
-    <div class="discover-card">
-        <img src="IMG_3036.jpg" alt="MVP Club Group">
-        <h3>ONE COMMUNITY</h3>
-        <p>Stronger together. Growing together. Moving forward as one.</p>
-    </div>
+    <div class="discover-card"
+     role="button"
+     tabindex="0"
+     onclick="openDiscoverModal(0)"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiscoverModal(0)}">
 
-    <div class="discover-card">
-        <img src="IMG_9251.jpg" alt="MVP Club Training">
-        <h3>LEARN & DEVELOP</h3>
-        <p>Learn new skills, build confidence, and unlock your potential.</p>
-    </div>
+    <img src="IMG_3036.jpg" alt="MVP Club Community">
 
-    <div class="discover-card">
-        <img src="IMG_9258.jpg" alt="MVP Club Recognition">
-        <h3>CELEBRATE GROWTH</h3>
-        <p>Every effort matters. Every milestone deserves recognition.</p>
-    </div>
+    <h3>MVP CLUB</h3>
 
-    <div class="discover-card">
-        <img src="IMG_9247.jpg" alt="MVP Club Bonding">
-        <h3>BUILD CONNECTIONS</h3>
-        <p>Create meaningful friendships and memories along the journey.</p>
-    </div>
+    <p>Different stories. Different dreams. One community moving forward together.</p>
 
-    <div class="discover-card">
-        <img src="IMG_9254.jpg" alt="MVP Club Leadership">
-        <h3>GROW AS LEADERS</h3>
-        <p>Develop leadership, inspire others, and create positive impact.</p>
-    </div>
+</div>
 
+    <div class="discover-card"
+     role="button"
+     tabindex="0"
+     onclick="openDiscoverModal(1)"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiscoverModal(1)}">
+
+    <img src="IMG_9251.jpg" alt="MVP Club Training">
+
+    <h3>LEARN & DEVELOP</h3>
+
+    <p>Learn new skills, build confidence, and unlock your potential.</p>
+
+</div>
+    <div class="discover-card"
+     role="button"
+     tabindex="0"
+     onclick="openDiscoverModal(2)"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiscoverModal(2)}">
+
+    <img src="IMG_9258.jpg" alt="MVP Club Recognition">
+
+    <h3>CELEBRATE GROWTH</h3>
+
+    <p>Every effort matters. Every milestone deserves recognition.</p>
+
+</div>
+    <div class="discover-card"
+     role="button"
+     tabindex="0"
+     onclick="openDiscoverModal(3)"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiscoverModal(3)}">
+
+    <img src="IMG_9247.jpg" alt="MVP Club Bonding">
+
+    <h3>BUILD CONNECTIONS</h3>
+
+    <p>More than a community, we create connections that make the journey meaningful.</p>
+
+</div>
+
+    <div class="discover-card"
+     role="button"
+     tabindex="0"
+     onclick="openDiscoverModal(4)"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiscoverModal(4)}">
+
+    <img src="IMG_9254.jpg" alt="MVP Club Leadership">
+
+    <h3>GROW AS LEADERS</h3>
+
+    <p>Leadership is not just about leading people. It's about helping people discover what they can become.</p>
+
+</div>
+
+</div>
+  <div id="discoverModal" class="discover-modal">
+    <div class="discover-modal-content">
+        <button class="discover-close" onclick="closeDiscoverModal()">×</button>
+        <img id="discoverModalImage" src="" alt="MVP Club">
+        <h2 id="discoverModalTitle"></h2>
+        <div id="discoverModalText"></div>
+    </div>
 </div>
   <a class="button" href="#contact">GET TO KNOW MVP CLUB</a>
 </section>
@@ -974,6 +1116,109 @@ if ("serviceWorker" in navigator) {
     );
   });
 }
+</script>
+<script>
+const discoverCards = [
+    {
+        image: "IMG_3036.jpg",
+        title: "MVP CLUB",
+        headline: "Different stories. Different dreams. One community moving forward together.",
+        paragraphs: [
+            "Bawat isa sa atin ay may sariling story, background, at dahilan kung bakit nagsimula. May mga naghahanap ng growth, may gustong matuto ng bagong skills, at may gustong magkaroon ng bagong direction sa buhay.",
+            "Sa MVP Club, hindi mo kailangang maging expert bago maging bahagi ng community. We create an environment where people can learn from one another, share experiences, build connections, and grow together."
+        ],
+        closing: "Because sometimes, being surrounded by people who believe in growth can change the way you see your own potential."
+    },
+    {
+        image: "IMG_9251.jpg",
+        title: "LEARN & DEVELOP",
+        headline: "You don't have to know everything. You just have to be willing to learn.",
+        paragraphs: [
+            "Hindi hadlang ang pagiging beginner para magsimula. Everyone has something to learn and something to improve.",
+            "Through trainings, mentorship, and shared experiences, we encourage every member to develop their skills, confidence, mindset, and leadership potential.",
+            "Growth is not about being perfect. It's about becoming better than who you were yesterday."
+        ],
+        closing: "Your starting point does not define your destination. Your willingness to grow makes the difference."
+    },
+    {
+        image: "IMG_9258.jpg",
+        title: "CELEBRATE GROWTH",
+        headline: "Every milestone matters. Every progress has a story.",
+        paragraphs: [
+            "Behind every achievement are moments of hard work, challenges, sacrifices, and consistency.",
+            "Sa MVP Club, we recognize not only the big accomplishments but also the small wins that make every journey meaningful. Because progress deserves to be celebrated, no matter how big or small."
+        ],
+        closing: "Your journey may be different from others, but every step forward is worth recognizing."
+    },
+    {
+        image: "IMG_9247.jpg",
+        title: "BUILD CONNECTIONS",
+        headline: "More than a community, we create connections that make the journey meaningful.",
+        paragraphs: [
+            "Hindi lang goals and achievements ang bumubuo sa isang magandang journey. Kasama rin dito ang friendships, shared experiences, laughter, and memories.",
+            "Sa MVP Club, we value genuine connections, teamwork, and the importance of supporting one another.",
+            "Because life becomes more meaningful when you have people to share the journey with."
+        ],
+        closing: "Because the people we meet along the way can become part of the story we will always remember."
+    },
+    {
+        image: "IMG_9254.jpg",
+        title: "GROW AS LEADERS",
+        headline: "Leadership is not just about leading people. It's about helping people discover what they can become.",
+        paragraphs: [
+            "Leadership is a continuous journey of learning, taking responsibility, and developing yourself.",
+            "Through mentorship, experience, and collaboration, we encourage individuals to build confidence, improve their decision-making, and discover their ability to inspire others."
+        ],
+        closing: "Because a great leader doesn't just focus on personal growth. A great leader also creates opportunities for others to grow."
+    }
+];
+
+function openDiscoverModal(index) {
+    const card = discoverCards[index];
+    if (!card) return;
+
+    document.getElementById("discoverModalImage").src = card.image;
+    document.getElementById("discoverModalTitle").textContent = card.title;
+
+    const message = document.getElementById("discoverModalText");
+    message.innerHTML = "";
+
+    const headline = document.createElement("p");
+    headline.className = "discover-headline";
+    headline.textContent = card.headline;
+    message.appendChild(headline);
+
+    card.paragraphs.forEach(text => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        message.appendChild(paragraph);
+    });
+
+    const closing = document.createElement("p");
+    closing.className = "discover-closing";
+    closing.textContent = card.closing;
+    message.appendChild(closing);
+
+    document.getElementById("discoverModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDiscoverModal() {
+    document.getElementById("discoverModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("discoverModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeDiscoverModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDiscoverModal();
+    }
+});
 </script>
 </body>
 </html>
