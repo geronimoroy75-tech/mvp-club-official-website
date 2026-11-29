@@ -328,7 +328,66 @@ section {
   font-size: 14px;
   margin-bottom: 18px;
 }
+/* GERONIMO FEATURED PREMIUM LAYOUT */
+.geronimo-featured {
+  grid-column: 1 / -1;
+  max-width: 1000px;
+  width: 100%;
+  margin: 20px auto;
+}
 
+.geronimo-featured .story-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.geronimo-featured .story-pair .story-photo:nth-child(2) {
+  order: 1;
+  width: 100%;
+}
+
+.geronimo-featured .story-pair .story-photo:nth-child(2) img {
+  height: 420px;
+  object-fit: contain;
+}
+
+.geronimo-featured .story-pair .story-photo:nth-child(1) {
+  order: 2;
+  width: 48%;
+  margin-top: 16px;
+}
+
+.geronimo-featured .story-pair .story-photo:nth-child(1) img {
+  height: 180px;
+  object-fit: contain;
+}
+
+.geronimo-featured .story-achievement-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.geronimo-featured .story-achievement-photos img {
+  height: 230px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .geronimo-featured .story-pair .story-photo:nth-child(2) img {
+    height: 320px;
+  }
+
+  .geronimo-featured .story-pair .story-photo:nth-child(1) {
+    width: 65%;
+  }
+
+  .geronimo-featured .story-achievement-photos img {
+    height: 160px;
+  }
+}
 .story-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -620,7 +679,41 @@ footer p {
   </p>
 
   <div class="story-gallery">
+<article class="story-card geronimo-featured">
+  <h3>GERONIMO ROY</h3>
+  <p class="story-background">Former OFW • Machine Operator • Japan</p>
 
+  <div class="story-pair">
+    <div class="story-photo">
+      <img src="IMG_9227.JPG" alt="Geronimo before">
+      <span>BEFORE</span>
+    </div>
+    <div class="story-photo">
+      <img src="IMG_0484 2.JPG" alt="Geronimo now">
+      <span>NOW</span>
+    </div>
+  </div>
+
+  <div class="story-achievements">
+    <h3>ACHIEVEMENT HIGHLIGHTS</h3>
+    <p>
+      Millionaires Club Member • Gold Executive Prime • AGG Top 200 •
+      Car Achiever • Multi Millionaire • Local & International Travel Qualifier •
+      MVP Club Founder
+    </p>
+  </div>
+
+  <div class="story-achievement-photos">
+    <div class="story-photo">
+      <img src="IMG_9242.JPG" alt="Geronimo Millionaires Club achievement">
+      <span>MILLIONAIRES CLUB</span>
+    </div>
+    <div class="story-photo">
+      <img src="IMG_0470.JPG" alt="Geronimo Car Achiever">
+      <span>CAR ACHIEVER</span>
+    </div>
+  </div>
+</article>
   <article class="story-card">
     <h3>Regine Felizarta</h3>
     <p class="story-background">Former OFW • Domestic Helper • Saudi Arabia for 2 years</p>
