@@ -300,7 +300,79 @@ section {
 .story-panel p {
   color: var(--muted);
 }
+/* MVP CLUB BEFORE & NOW GALLERY */
+.story-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
 
+.story-card {
+  background: var(--navy2);
+  border: 1px solid rgba(217, 180, 91, 0.4);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+}
+
+.story-card h3 {
+  color: var(--gold);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.story-card .story-background {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.story-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.story-photo {
+  min-width: 0;
+}
+
+.story-photo img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #080d18;
+  border-radius: 10px;
+}
+
+.story-photo span {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 9px;
+  letter-spacing: 1px;
+}
+
+.story-achievements {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .story-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .story-photo img {
+    height: 190px;
+  }
+}
 .join {
   text-align: center;
   background:
@@ -547,14 +619,105 @@ footer p {
     and a story of growth worth sharing.
   </p>
 
-  <div class="story-panel">
-    <h3>MVP Club Real Stories</h3>
-    <p>
-      A space dedicated to member journeys, personal milestones,
-      community experiences, and stories of transformation.
-      Featured stories will be added here.
-    </p>
-  </div>
+  <div class="story-gallery">
+
+  <article class="story-card">
+    <h3>Regine Felizarta</h3>
+    <p class="story-background">Former OFW • Domestic Helper • Saudi Arabia for 2 years</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9219.jpg" alt="Regine before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9013.WEBP" alt="Regine now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">Millionaires Club Member • Gold Executive • Car Achiever • House & Lot Achiever • Six Figure Earner • AGG Top 500 • MVP Club Director</p>
+  </article>
+
+  <article class="story-card">
+    <h3>Jonil Uy</h3>
+    <p class="story-background">Farmer • Grade 12 Student</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9215.JPG" alt="Jonil before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9207.JPG" alt="Jonil now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">Millionaires Club Member • Silver Executive • Travel Qualifier • Six Figure Earner</p>
+  </article>
+
+  <article class="story-card">
+    <h3>Jessica Dela Cruz</h3>
+    <p class="story-background">Former OFW • Nurse in Germany for 3 years</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9217.JPG" alt="Jessica before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9210.JPG" alt="Jessica now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">Millionaires Club Member • Silver Executive • Local & International Travel Qualifier • Six Figure Earner • Car Achiever • MVP Club Director</p>
+  </article>
+
+  <article class="story-card">
+    <h3>Noy Ramos</h3>
+    <p class="story-background">Former OFW • Store Branch Manager • Saudi Arabia</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9220.JPG" alt="Noy before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9211.JPG" alt="Noy now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">Millionaires Club Member • Silver Executive • Local & International Travel Qualifier • Six Figure Earner</p>
+  </article>
+
+  <article class="story-card">
+    <h3>Arenz Ghen Escalona</h3>
+    <p class="story-background">Former Bagger • Financial Advisor</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9216.JPG" alt="Arenz before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9212.JPG" alt="Arenz now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">Millionaires Club Member • Gold Executive • Car Achiever • Six Figure Earner • Local & International Travel Qualifier • MVP Club Director</p>
+  </article>
+
+  <article class="story-card">
+    <h3>John Michael Paciente</h3>
+    <p class="story-background">Former Construction Worker</p>
+    <div class="story-pair">
+      <div class="story-photo">
+        <img src="IMG_9214.JPG" alt="John Michael before">
+        <span>BEFORE</span>
+      </div>
+      <div class="story-photo">
+        <img src="IMG_9213.JPG" alt="John Michael now">
+        <span>NOW</span>
+      </div>
+    </div>
+    <p class="story-achievements">MVP Club Rising Star • Travel Qualifier</p>
+  </article>
+
+</div>
 </section>
 
 <section class="join" id="join">
