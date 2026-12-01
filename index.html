@@ -1079,7 +1079,7 @@ footer p {
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;text-align:center;">
 
-      <div style="background:#1C2933;border:1px solid #D9B45B;border-radius:14px;padding:28px 18px;">
+      <div style="background:#1C2933;border:1px solid #D9B45B;border-radius:14px;padding:28px 18px;"onclick="document.getElementById('founderMessage').style.display='flex'">
         <img src="IMG_9011.WEBP" alt="Geronimo Roy" style="width:180px;height:180px;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid #D9B45B;display:block;margin:0 auto 18px;"
         <div style="color:#D9B45B;font-size:12px;letter-spacing:2px;">FOUNDER</div>
         <h3 style="color:#ffffff;font-size:21px;margin:12px 0;cursor:pointer;" onclick="document.getElementById('founderMessage').style.display='flex'">Geronimo Roy</h3>
@@ -1091,7 +1091,7 @@ footer p {
         <img src="IMG_9012.WEBP" alt="Belinda Sumait" style="width:180px !important;height:180px !important;max-width:180px;aspect-ratio:1/1;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid #D9B45B;display:block;margin:0 auto 18px;">
         <div style="color:#D9B45B;font-size:12px;letter-spacing:2px;">LEADERSHIP</div>
         <h3 style="color:#ffffff;font-size:21px;margin:12px 0;">Belinda Sumait</h3>
-        <p style="color:#d5d9dd;font-size:14px;">Director Marketing &amp; Finance</p>
+        <h3 onclick="document.getElementById('belindaMessage').style.display='flex';" style="color:#ffffff;font-size:21px;margin:12px 0;cursor:pointer;">Belinda Sumait</h3>
       </div>
 
       <div style="background:#1C2933;border:1px solid #D9B45B;border-radius:14px;padding:28px 18px;">
@@ -1154,6 +1154,44 @@ footer p {
   </div>
 </div>
 <!-- END FOUNDER MESSAGE POPUP -->
+  <!-- BELINDA MESSAGE POPUP -->
+<div id="belindaMessage" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.88);padding:20px;overflow-y:auto;align-items:center;justify-content:center;">
+
+  <div style="position:relative;width:100%;max-width:1100px;max-height:90vh;overflow-y:auto;background:#07152d;border:2px solid #D9B458;border-radius:18px;padding:30px;color:#ffffff;box-shadow:0 0 30px rgba(217,180,88,0.35);">
+
+    <button onclick="document.getElementById('belindaMessage').style.display='none'" style="position:sticky;top:0;float:right;background:#D9B458;color:#07152d;border:0;border-radius:50%;width:38px;height:38px;font-size:24px;font-weight:bold;cursor:pointer;">&times;</button>
+
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="color:#D9B458;font-size:13px;letter-spacing:3px;">DIRECTOR OF MARKETING &amp; FINANCE — MVP CLUB</div>
+      <h2 style="color:#D9B458;font-size:32px;margin:10px 0;">BELINDA SUMAIT</h2>
+      <h3 style="display:inline-block;background:#D9B458;color:#07152d;padding:10px 25px;border-radius:6px;font-size:22px;">BE THE OPPORTUNITY SOMEONE BELIEVES IN</h3>
+    </div>
+
+    <div style="max-width:850px;margin:auto;color:#f1f1f1;font-size:16px;line-height:1.8;text-align:left;">
+      <p>I believe that every person has a dream, and every dream deserves an opportunity.</p>
+
+      <p>Sometimes, people have the desire to change their lives, but they don't know where to begin. They may lack confidence, guidance, or someone who believes in their potential.</p>
+
+      <p>That's why I believe in the power of sharing opportunities.</p>
+
+      <p>For me, marketing is more than introducing something to people. It's about connecting with people, understanding their dreams, and helping them discover possibilities they may not have seen before.</p>
+
+      <p>And financial growth is not just about earning more. It's also about learning responsibility, making wiser decisions, and building a better future one step at a time.</p>
+
+      <p>Through MVP Club, I want to inspire people to believe that their current situation does not have to define their future. With willingness to learn, consistency, the right guidance, and action, they can take meaningful steps toward the life they dream of.</p>
+
+      <p>My purpose is not just to grow personally, but to help others grow, become more confident, and create opportunities for their families and the people around them.</p>
+
+      <p>Because the greatest fulfillment is knowing that you became part of someone's journey toward a better life.</p>
+
+      <p style="color:#D9B458;font-weight:bold;text-align:center;font-size:18px;margin-top:25px;">Be the opportunity. Be the encouragement. Be a blessing to others.</p>
+
+      <p style="color:#D9B458;text-align:center;font-style:italic;margin-top:25px;">— Belinda Sumait, Director of Marketing &amp; Finance, MVP Club</p>
+    </div>
+
+  </div>
+</div>
+<!-- END BELINDA MESSAGE POPUP -->
 </main>
 
 <footer>
