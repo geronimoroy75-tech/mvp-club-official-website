@@ -1082,7 +1082,8 @@ footer p {
       <div style="background:#1C2933;border:1px solid #D9B45B;border-radius:14px;padding:28px 18px;">
         <img src="IMG_9011.WEBP" alt="Geronimo Roy" style="width:180px;height:180px;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid #D9B45B;display:block;margin:0 auto 18px;"
         <div style="color:#D9B45B;font-size:12px;letter-spacing:2px;">FOUNDER</div>
-        <h3 style="color:#ffffff;font-size:21px;margin:12px 0;">Geronimo Roy</h3>
+        <h3 style="color:#ffffff;font-size:21px;margin:12px 0;cursor:pointer;" onclick="document.getElementById('founderMessage').style.display='flex'">Geronimo Roy</h3>
+
         <p style="color:#d5d9dd;font-size:14px;">The Founder</p>
       </div>
 
@@ -1117,6 +1118,42 @@ footer p {
     </div>
   </div>
 </section>
+  <!-- FOUNDER MESSAGE POPUP -->
+<div id="founderMessage" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.88);padding:20px;overflow-y:auto;align-items:center;justify-content:center;">
+
+  <div style="position:relative;width:100%;max-width:1100px;max-height:90vh;overflow-y:auto;background:#07152d;border:2px solid #D9B458;border-radius:18px;padding:30px;color:#ffffff;box-shadow:0 0 30px rgba(217,180,88,0.35);">
+
+    <button onclick="document.getElementById('founderMessage').style.display='none'" style="position:sticky;top:0;float:right;background:#D9B458;color:#07152d;border:0;border-radius:50%;width:38px;height:38px;font-size:24px;font-weight:bold;cursor:pointer;">&times;</button>
+
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="color:#D9B458;font-size:13px;letter-spacing:3px;">THE FOUNDER — MVP CLUB</div>
+      <h2 style="color:#D9B458;font-size:32px;margin:10px 0;">GERONIMO ROY</h2>
+      <h3 style="display:inline-block;background:#D9B458;color:#07152d;padding:10px 25px;border-radius:6px;font-size:22px;">FROM VISION TO FREEDOM</h3>
+    </div>
+
+    <img src="IMG_9611.WEBP" alt="Geronimo Roy" style="display:block;width:180px;height:180px;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid #D9B458;margin:0 auto 25px;">
+
+    <div style="max-width:850px;margin:auto;color:#f1f1f1;font-size:16px;line-height:1.8;text-align:left;">
+      <p>Every great journey begins with a vision. But a vision becomes meaningful when we turn it into action and use it to create opportunities for others.</p>
+
+      <p>MVP Club was built with a purpose beyond personal success. It was created to become a blessing to people who have dreams, people who want to grow, and people who aspire to live their best lives.</p>
+
+      <p>I believe that everyone deserves a chance to discover their potential, learn something new, and create a better future. Sometimes, all a person needs is an opportunity, the right guidance, and a community that believes in what they can become.</p>
+
+      <p>For me, leadership is not just about building an organization. It is about building people, developing future leaders, and creating an environment where everyone has the opportunity to grow and make a difference.</p>
+
+      <p>My vision for MVP Club is to see more lives transformed, more dreams pursued, and more people becoming blessings to their families and communities.</p>
+
+      <p>Because true success is not measured only by what we achieve for ourselves, but also by the lives we inspire and the people we help along the way.</p>
+
+      <p style="color:#D9B458;font-weight:bold;text-align:center;font-size:18px;margin-top:25px;">Let's build a vision. Let's create opportunities. Let's transform lives.</p>
+
+      <p style="color:#D9B458;text-align:center;font-style:italic;margin-top:25px;">— Geronimo Roy, Founder of MVP Club</p>
+    </div>
+
+  </div>
+</div>
+<!-- END FOUNDER MESSAGE POPUP -->
 </main>
 
 <footer>
