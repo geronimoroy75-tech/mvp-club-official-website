@@ -699,7 +699,106 @@ footer p {
 .contact-button:hover {
     background: #F0D58A;
     transform: translateY(-2px);
+}/* COMMUNITY POPUP DESIGN */
+.community-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.82);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
+
+.community-modal.active {
+    display: flex;
+}
+
+.community-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #111D25;
+    border: 1px solid #D9B45B;
+    border-radius: 20px;
+    padding: 35px 28px;
+    color: #FFFFFF;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+    animation: communityPopupIn 0.35s ease;
+}
+
+.community-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #D9B45B;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.community-modal-content h2 {
+    color: #D9B45B;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.community-modal-content h3 {
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+.community-modal-content p {
+    color: #D1D5DB;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.community-modal-content ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.community-modal-content li {
+    color: #D1D5DB;
+    line-height: 1.8;
+    margin-bottom: 7px;
+}
+
+.community-modal-content .community-closing {
+    color: #D9B45B;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.community-modal-button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 35px;
+    background: #D9B45B;
+    color: #111820;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes communityPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* END COMMUNITY POPUP DESIGN */
 </style>
 </head>
 
@@ -818,7 +917,8 @@ footer p {
   </div>
 
   <div class="community-grid">
-    <div class="community-card">
+    <div class="community-card" role="button" tabindex="0"
+     onclick="openCommunityModal(0)">
       <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="People learning together">
       <div>
         <h3>Learning & Development</h3>
@@ -826,7 +926,8 @@ footer p {
       </div>
     </div>
 
-    <div class="community-card">
+    <div class="community-card" role="button" tabindex="0"
+     onclick="openCommunityModal(1)">
       <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Community gathering">
       <div>
         <h3>Community & Connection</h3>
@@ -834,7 +935,8 @@ footer p {
       </div>
     </div>
 
-    <div class="community-card">
+    <div class="community-card" role="button" tabindex="0"
+     onclick="openCommunityModal(2)">
       <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="People sharing a meal">
       <div>
         <h3>Lifestyle & Experiences</h3>
@@ -843,7 +945,25 @@ footer p {
     </div>
   </div>
 </section>
+<!-- COMMUNITY INFORMATION POPUP -->
+<div class="community-modal" id="communityModal">
+    <div class="community-modal-content">
 
+        <button class="community-modal-close"
+                onclick="closeCommunityModal()">
+            &times;
+        </button>
+
+        <div id="communityModalBody"></div>
+
+        <button class="community-modal-button"
+                onclick="closeCommunityModal()">
+            CLOSE
+        </button>
+
+    </div>
+</div>
+<!-- END COMMUNITY INFORMATION POPUP -->
 <section class="stories" id="stories">
   <div class="section-label">REAL PEOPLE. REAL JOURNEYS.</div>
   <h2 class="section-title">Every Journey Has a Story.</h2>
@@ -1498,5 +1618,46 @@ document.addEventListener("keydown", function(event) {
     }
 });
 </script>
+ <script>
+const communityInfo = [
+  {
+    title: "Learning & Development",
+    text: "Build knowledge and confidence through continuous learning, training, mentorship, and personal development. Discover opportunities to improve your skills and grow as a leader."
+  },
+  {
+    title: "Community & Connection",
+    text: "Be part of a community that values teamwork, friendship, encouragement, and support. Grow together, build meaningful connections, and celebrate one another's progress."
+  },
+  {
+    title: "Lifestyle & Experiences",
+    text: "Celebrate meaningful moments, friendships, and shared experiences. Create memories through community activities, bonding, and celebrations."
+  }
+];
+
+function openCommunityModal(index) {
+  const modal = document.getElementById("communityModal");
+  const body = document.getElementById("communityModalBody");
+
+  if (!modal || !body || !communityInfo[index]) return;
+
+  body.innerHTML =
+    "<h2>" + communityInfo[index].title + "</h2>" +
+    "<p>" + communityInfo[index].text + "</p>";
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCommunityModal() {
+  const modal = document.getElementById("communityModal");
+
+  if (!modal) return;
+
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+}
+</script>
 </body>
 </html>
+
+
