@@ -1,4 +1,4 @@
-const CACHE_NAME = "mvp-club-v1";
+const CACHE_NAME = "mvp-club-v2";
 const ASSETS = [
   "/mvp-club-official-website/",
   "/mvp-club-official-website/index.html",
