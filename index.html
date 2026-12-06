@@ -890,6 +890,254 @@ footer p {
 
 </section>
 <!-- END AGG GROUP OF COMPANIES INTRODUCTION -->
+  <!-- AGG FIVE BUSINESS DIVISIONS -->
+<section id="agg-divisions" style="background:#101820; padding:75px 6%; color:#fff; text-align:center;">
+
+  <div style="color:#D9B45B; font-size:13px; letter-spacing:3px; font-weight:bold; margin-bottom:12px;">
+    AGG GROUP OF COMPANIES
+  </div>
+
+  <h2 style="font-size:clamp(28px,4vw,42px); margin:0 0 12px; color:#fff;">
+    OUR FIVE BUSINESS DIVISIONS
+  </h2>
+
+  <p style="color:#D9B45B; font-size:15px; margin-bottom:35px;">
+    Explore the divisions that form the AGG ecosystem.
+  </p>
+
+  <img src="IMG_9299.jpg"
+       alt="AGG Five Business Divisions"
+       style="display:block; width:100%; max-width:1050px; height:auto; margin:0 auto 42px; border-radius:18px; box-shadow:0 12px 35px #0008;">
+
+  <div class="agg-division-grid">
+
+    <button class="agg-division-card" data-division="ec">
+      <img src="IMG_9713.JPG" alt="Empowered Consumerism">
+      <span>EMPOWERED CONSUMERISM</span>
+      <small>Explore Division</small>
+    </button>
+
+    <button class="agg-division-card" data-division="ovi">
+      <img src="IMG_9709.JPG" alt="OrbiXVictus International">
+      <span>ORBIXVICTUS INTERNATIONAL</span>
+      <small>Explore Division</small>
+    </button>
+
+    <button class="agg-division-card" data-division="aefc">
+      <img src="IMG_9710.JPG" alt="Alpha East Franchise Corporation">
+      <span>ALPHA EAST FRANCHISE CORPORATION</span>
+      <small>Explore Division</small>
+    </button>
+
+    <button class="agg-division-card" data-division="bibo">
+      <img src="IMG_9711.JPG" alt="BIBO Super App">
+      <span>BIBO SUPER APP</span>
+      <small>Explore Division</small>
+    </button>
+
+    <button class="agg-division-card" data-division="eviator">
+      <img src="IMG_9712.JPG" alt="Eviator International">
+      <span>EVIATOR INTERNATIONAL</span>
+      <small>Explore Division</small>
+    </button>
+
+  </div>
+</section>
+
+<div id="agg-division-modal" class="agg-division-modal" aria-hidden="true">
+  <div class="agg-division-modal-content" role="dialog" aria-modal="true" aria-labelledby="agg-modal-title">
+    <button type="button" class="agg-modal-close" aria-label="Close">&times;</button>
+    <img id="agg-modal-image" src="" alt="">
+    <h2 id="agg-modal-title"></h2>
+    <p id="agg-modal-description"></p>
+  </div>
+</div>
+
+<style>
+#agg-divisions .agg-division-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:22px;
+  max-width:1100px;
+  margin:auto;
+}
+#agg-divisions .agg-division-card {
+  border:1px solid #D9B45B66;
+  background:#1c2933;
+  color:#fff;
+  border-radius:16px;
+  padding:14px;
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#agg-divisions .agg-division-card img {
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  border-radius:10px;
+  transition:transform .35s ease;
+}
+#agg-divisions .agg-division-card span {
+  display:block;
+  color:#D9B45B;
+  font-weight:bold;
+  font-size:14px;
+  margin:14px 0 8px;
+}
+#agg-divisions .agg-division-card small {
+  color:#fff;
+  opacity:.8;
+}
+#agg-divisions .agg-division-card:hover {
+  transform:translateY(-7px);
+  border-color:#D9B45B;
+  box-shadow:0 12px 28px #0007;
+}
+#agg-divisions .agg-division-card:hover img {
+  transform:scale(1.045);
+}
+#agg-divisions .agg-division-card:active {
+  transform:scale(.97);
+}
+.agg-division-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#000c;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+.agg-division-modal.is-open {
+  display:flex;
+  animation:aggFadeIn .25s ease;
+}
+.agg-division-modal-content {
+  position:relative;
+  width:100%;
+  max-width:540px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:#101820;
+  border:1px solid #D9B45B;
+  border-radius:18px;
+  padding:28px;
+  text-align:center;
+  animation:aggPopIn .3s ease;
+}
+.agg-division-modal-content img {
+  display:block;
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  margin:0 auto 20px;
+  border-radius:10px;
+}
+.agg-division-modal-content h2 {
+  color:#D9B45B;
+  font-size:23px;
+}
+.agg-division-modal-content p {
+  color:#fff;
+  font-size:15px;
+  line-height:1.8;
+}
+.agg-modal-close {
+  position:absolute;
+  top:8px;
+  right:14px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:32px;
+  cursor:pointer;
+}
+@keyframes aggFadeIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes aggPopIn {
+  from {opacity:0; transform:scale(.92) translateY(15px)}
+  to {opacity:1; transform:scale(1) translateY(0)}
+}
+@media(max-width:600px) {
+  #agg-divisions {padding:55px 5% !important}
+  #agg-divisions .agg-division-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  #agg-divisions .agg-division-card {padding:9px}
+  #agg-divisions .agg-division-card img {height:125px}
+  #agg-divisions .agg-division-card span {font-size:11px}
+  .agg-division-modal-content {padding:24px 18px}
+}
+</style>
+
+<script>
+(function () {
+  const divisions = {
+    ec: {
+      title: "Empowered Consumerism",
+      image: "IMG_9713.JPG",
+      description: "Empowered Consumerism (EC) is the entrepreneurial and consumer marketing division of AGG Group of companies that empowers individuals to build income opportunities through product distribution, direct selling, leadership development, and a business system centered on health, wellness, and financial growth."
+    },
+    ovi: {
+      title: "OrbiXVictus International",
+      image: "IMG_9709.JPG",
+      description: "OrbiXVictus International (OVI) is a business empowerment and financial solutions division under the AGG Group of Companies ecosystem that provides entrepreneurial opportunities, digital financial services, protection programs, and technology-driven platforms designed to help individuals build income, security, and personal growth."
+    },
+    aefc: {
+      title: "Alpha East Franchise Corporation",
+      image: "IMG_9710.JPG",
+      description: "Alpha East Franchise Corporation (AEFC) is a business and franchise development division under the AGG Group of companies ecosystem that focuses on empowering entrepreneurs through franchise opportunities, leadership development, marketing systems, and business support designed to help individuals build sustainable income and long-term business growth."
+    },
+    bibo: {
+      title: "BIBO Super App",
+      image: "IMG_9711.JPG",
+      description: "B.I.B.O (Business In a Box Opportunity). BIBO Super App is the digital financial services division under the AGG Group of companies ecosystem that provides an all-in-one mobile wallet platform for bills payment, money transfers, e-loading, online transactions, and financial empowerment through technology-driven solutions and income opportunities."
+    },
+    eviator: {
+      title: "Eviator International",
+      image: "IMG_9712.JPG",
+      description: "A travel-tech and travel agency division launched under AGG Group of companies."
+    }
+  };
+
+  const modal = document.getElementById("agg-division-modal");
+  const modalImage = document.getElementById("agg-modal-image");
+  const modalTitle = document.getElementById("agg-modal-title");
+  const modalDescription = document.getElementById("agg-modal-description");
+
+  if (!modal) return;
+
+  document.querySelectorAll("#agg-divisions [data-division]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      const item = divisions[card.dataset.division];
+      if (!item) return;
+      modalImage.src = item.image;
+      modalImage.alt = item.title;
+      modalTitle.textContent = item.title;
+      modalDescription.textContent = item.description;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modal.querySelector(".agg-modal-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeModal();
+  });
+})();
+</script>
+<!-- END AGG FIVE BUSINESS DIVISIONS -->
   <section class="blueprint" id="blueprint">
   <div class="center">
     <div class="section-label">THE MVP CLUB BLUEPRINT</div>
