@@ -1007,7 +1007,293 @@ footer p {
 </script>
 <!-- ABOUT US POPUP END -->
 <!-- WHO WE ARE SECTION END -->
-<section class="about" id="about">
+<!-- WHAT WE DO SECTION START -->
+<section id="what-we-do" class="wd-section">
+  <style>
+    #what-we-do {
+      background: #080d1b;
+      color: #fff;
+      padding: 65px 18px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #what-we-do .wd-label {
+      color: #D9B45B;
+      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    #what-we-do .wd-title {
+      color: #D9B45B;
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 12px 0;
+    }
+    #what-we-do .wd-line {
+      width: 65px;
+      height: 3px;
+      background: #D9B45B;
+      margin: 18px auto 30px;
+    }
+    #what-we-do .wd-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #what-we-do .wd-track::-webkit-scrollbar {
+      display: none;
+    }
+    #what-we-do .wd-card {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      box-sizing: border-box;
+      min-height: 245px;
+      padding: 38px 25px;
+      border: 1px solid #D9B45B;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #17213a, #090e1c);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    #what-we-do .wd-card:active {
+      transform: scale(.98);
+    }
+    #what-we-do .wd-card h3 {
+      color: #D9B45B;
+      font-size: 23px;
+      margin: 0 0 18px;
+    }
+    #what-we-do .wd-card p {
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    #what-we-do .wd-dots {
+      display: flex;
+      justify-content: center;
+      gap: 11px;
+      margin: 24px 0 30px;
+    }
+    #what-we-do .wd-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #777;
+      cursor: pointer;
+    }
+    #what-we-do .wd-dot.active {
+      background: #D9B45B;
+      transform: scale(1.25);
+    }
+    #what-we-do .wd-read {
+      background: #D9B45B;
+      color: #080d1b;
+      border: 0;
+      border-radius: 30px;
+      padding: 14px 34px;
+      font-weight: bold;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    #what-we-do .wd-read:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px #D9B45B55;
+    }
+    #wd-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0,0,0,.82);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    #wd-popup.wd-open {
+      display: flex;
+    }
+    #wd-popup .wd-popup-box {
+      background: #101a30;
+      border: 1px solid #D9B45B;
+      border-radius: 18px;
+      color: #fff;
+      width: 100%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px 24px;
+      text-align: left;
+      position: relative;
+      animation: wd-appear .25s ease;
+    }
+    #wd-popup .wd-popup-box h2,
+    #wd-popup .wd-popup-box h3 {
+      color: #D9B45B;
+    }
+    #wd-popup .wd-popup-box p {
+      line-height: 1.75;
+    }
+    #wd-popup .wd-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      border: 0;
+      background: transparent;
+      color: #D9B45B;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    @keyframes wd-appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (hover: hover) {
+      #what-we-do .wd-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px #D9B45B22;
+      }
+    }
+  </style>
+
+  <div class="wd-label">OUR PURPOSE &amp; APPROACH</div>
+  <h2 class="wd-title">WHAT WE DO</h2>
+  <div class="wd-line"></div>
+
+  <div class="wd-track" id="wd-track">
+    <article class="wd-card">
+      <h3>PERSONAL GROWTH</h3>
+      <p>Discover your strengths, develop a positive mindset, and unlock the potential within you.</p>
+    </article>
+
+    <article class="wd-card">
+      <h3>FINANCIAL EDUCATION</h3>
+      <p>Learn the value of money, understand financial opportunities, and develop responsible habits.</p>
+    </article>
+
+    <article class="wd-card">
+      <h3>LEADERSHIP &amp; LEGACY</h3>
+      <p>Build meaningful connections, inspire others through your actions, and grow into a leader who creates positive impact.</p>
+    </article>
+  </div>
+
+  <div class="wd-dots" aria-label="Choose a topic">
+    <button class="wd-dot active" type="button" aria-label="Personal Growth"></button>
+    <button class="wd-dot" type="button" aria-label="Financial Education"></button>
+    <button class="wd-dot" type="button" aria-label="Leadership and Legacy"></button>
+  </div>
+
+  <button class="wd-read" id="wd-read-btn" type="button">READ MORE</button>
+</section>
+
+<!-- ONE SHARED READ MORE POPUP -->
+<div id="wd-popup" aria-hidden="true">
+  <div class="wd-popup-box" role="dialog" aria-modal="true" aria-labelledby="wd-popup-title">
+    <button class="wd-close" id="wd-close-btn" type="button" aria-label="Close">&times;</button>
+
+    <h2 id="wd-popup-title">OUR PURPOSE. OUR APPROACH.</h2>
+
+    <p>At MVP Club, we believe that meaningful growth begins with the willingness to learn, the courage to take action, and the commitment to become better every day.</p>
+
+    <h3>1. PERSONAL GROWTH</h3>
+    <p>We encourage individuals to discover their strengths, develop self-confidence, build a positive mindset, and continuously improve themselves. We believe that understanding who you are is an important step toward reaching your potential.</p>
+
+    <h3>2. FINANCIAL EDUCATION</h3>
+    <p>We promote financial awareness and responsible decision-making. Through learning about money management, saving, financial opportunities, and planning, individuals can develop a better understanding of how to prepare for their future.</p>
+
+    <h3>3. LEADERSHIP &amp; LEGACY</h3>
+    <p>We develop a culture of leadership, teamwork, mentorship, and shared growth. We encourage people to lead by example, support one another, and create a positive influence that can reach beyond their own achievements.</p>
+
+    <h3>OUR PURPOSE</h3>
+    <p>We bring these three areas together because we believe that personal development, financial awareness, and responsible leadership can help people create meaningful progress—not only for themselves, but also for the people around them.</p>
+
+    <p><strong>Learn. Grow. Lead. Make a Difference.</strong></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const track = document.getElementById('wd-track');
+  const dots = document.querySelectorAll('#what-we-do .wd-dot');
+  const cards = document.querySelectorAll('#what-we-do .wd-card');
+  const readBtn = document.getElementById('wd-read-btn');
+  const popup = document.getElementById('wd-popup');
+  const closeBtn = document.getElementById('wd-close-btn');
+
+  if (!track || !readBtn || !popup || !closeBtn) return;
+
+  function updateDots() {
+    let active = 0;
+    let smallest = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.getBoundingClientRect().left -
+        track.getBoundingClientRect().left
+      );
+
+      if (distance < smallest) {
+        smallest = distance;
+        active = index;
+      }
+    });
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('active', index === active);
+    });
+  }
+
+  track.addEventListener('scroll', updateDots, { passive: true });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      cards[index].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'start'
+      });
+    });
+  });
+
+  function openPopup() {
+    popup.classList.add('wd-open');
+    popup.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    popup.classList.remove('wd-open');
+    popup.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  readBtn.addEventListener('click', openPopup);
+  closeBtn.addEventListener('click', closePopup);
+
+  popup.addEventListener('click', function (event) {
+    if (event.target === popup) closePopup();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && popup.classList.contains('wd-open')) {
+      closePopup();
+    }
+  });
+})();
+</script>
+<!-- WHAT WE DO SECTION END -->
+  <section class="about" id="about">
   <div class="section-label">GET TO KNOW MVP CLUB</div>
 
   <h2 class="section-title">WHAT IS MVP CLUB?</h2>
