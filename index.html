@@ -819,17 +819,85 @@ footer p {
 
 <main>
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO MVP CLUB</div>
-    <h1>BUILD A BETTER FUTURE.<br><span>CREATE YOUR LEGACY.</span></h1>
-    <p>
-      Learn. Launch. Build. Lead. Transform Lives.
-      A community committed to personal growth, leadership,
-      meaningful connections, and helping people move forward.
+<style>
+@keyframes mvpHeroFade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mvpArrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+.mvp-hero-content {
+  animation: mvpHeroFade 1.2s ease both;
+}
+.mvp-hero-arrow {
+  display: inline-block;
+  color: #fff;
+  font-size: 42px;
+  text-decoration: none;
+  animation: mvpArrowBounce 1.5s infinite;
+  margin-top: 35px;
+}
+.mvp-hero-button {
+  display: inline-block;
+  background: #d9b45b;
+  color: #101820;
+  padding: 17px 35px;
+  text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  transition: all .3s ease;
+}
+.mvp-hero-button:hover {
+  background: #fff;
+  transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mvp-hero-content, .mvp-hero-arrow {
+    animation: none;
+  }
+}
+</style>
+
+<div class="hero" id="home"
+  style="min-height:100vh; display:flex; align-items:center;
+  justify-content:center; text-align:center; padding:90px 7%;
+  background-image:linear-gradient(rgba(8,15,22,.62),rgba(8,15,22,.72)),url('IMG_3036.jpg');
+  background-position:center; background-size:cover; background-repeat:no-repeat;">
+
+  <div class="hero-content mvp-hero-content"
+    style="max-width:850px; width:100%;">
+
+    <div style="color:#D9B45B; letter-spacing:4px;
+      font-size:14px; font-weight:bold; margin-bottom:22px;">
+      WELCOME TO MVP CLUB
+    </div>
+
+    <h1 style="color:#fff; font-size:clamp(36px,6vw,68px);
+      line-height:1.15; margin:0 0 25px;">
+      LIVE YOUR LIFE<br>
+      WITH <span style="color:#D9B45B;">PURPOSE</span>
+    </h1>
+
+    <p style="color:#fff; font-size:clamp(18px,2.5vw,25px);
+      line-height:1.6; margin:0 auto; max-width:750px;">
+      A community where vision becomes action, potential becomes
+      progress, and people grow together with purpose.
     </p>
-    <a class="button" href="#about">DISCOVER MVP CLUB</a>
-    <a class="button-outline" href="#blueprint">Explore Our Blueprint</a>
+
+    <a href="#about" class="mvp-hero-button">
+      LEARN HOW
+    </a>
+
+    <div>
+      <a href="#about" class="mvp-hero-arrow"
+        aria-label="Scroll down to learn about MVP Club">
+        ↓
+      </a>
+    </div>
+
   </div>
 </div>
 
