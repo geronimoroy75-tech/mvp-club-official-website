@@ -881,7 +881,7 @@ footer p {
   <button class="nav-dropdown-toggle" onclick="toggleAboutMenu()">About ▾</button>
   <div class="nav-dropdown-menu" id="aboutDropdown">
     <a href="#agg-company">About AGG Group of Companies</a>
-    <a href="#chairman">Visionary President & Chairman</a>
+    <a href="#agg-chairman">Visionary President & Chairman</a>
     <a href="#agg-divisions">Five Business Divisions</a>
     <a href="#about">About MVP Club</a>
     <a href="#leadership">Leadership Team</a>
@@ -952,11 +952,10 @@ footer p {
       WELCOME TO MVP CLUB
     </div>
 
-    <h1 style="color:#fff; font-size:clamp(36px,6vw,68px);
-      line-height:1.15; margin:0 0 25px;">
-      LIVE YOUR LIFE<br>
-      WITH <span style="color:#D9B45B;">PURPOSE</span>
-    </h1>
+    <h1 style="color:#fff; font-size:clamp(36px, 6vw, 68px); line-height:1.15; margin:0 0 25px;">
+BUILD A BETTER FUTURE<br>
+CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
+</h1>
 
     <p style="color:#fff; font-size:clamp(18px,2.5vw,25px);
       line-height:1.6; margin:0 auto; max-width:750px;">
@@ -1370,6 +1369,167 @@ footer p {
 })();
 </script>
 <!-- WHAT WE DO SECTION END -->
+  <!-- HOME THEN & NOW AND RESULTS -->
+<style>
+.home-section {
+  background: #101820;
+  color: #fff;
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.home-section .section-heading {
+  max-width: 900px;
+  margin: 0 auto 35px;
+}
+
+.home-section h2 {
+  color: #D9B45B;
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 15px;
+}
+
+.home-section .gold-divider {
+  width: 90px;
+  height: 3px;
+  background: #D9B45B;
+  margin: 0 auto 20px;
+}
+
+.home-section .section-heading p {
+  line-height: 1.7;
+}
+
+.home-home-grid {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.home-home-card {
+  background: linear-gradient(145deg, #17213a, #090e1c);
+  border: 1px solid #D9B45B;
+  border-radius: 16px;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.home-home-card h3 {
+  color: #D9B45B;
+  margin-bottom: 12px;
+}
+
+.home-home-card p {
+  line-height: 1.6;
+}
+
+.home-home-card .story-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.home-home-card .story-photo {
+  min-width: 0;
+}
+
+.home-home-card .story-photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.home-home-card .story-photo span {
+  display: block;
+  color: #D9B45B;
+  text-align: center;
+  margin-top: 7px;
+  font-weight: bold;
+}
+
+.home-home-card .story-achievements,
+.home-home-card .story-achievement {
+  border-top: 1px solid #D9B45B;
+  padding-top: 12px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+</style>
+
+<!-- THEN & NOW SECTION -->
+<section id="then-and-now" class="home-section">
+  <div class="section-heading">
+    <h2>THEN & NOW</h2>
+    <div class="gold-divider"></div>
+    <p>Every journey has a beginning. Every transformation tells a story.</p>
+  </div>
+  <div id="homeThenNowGrid" class="home-home-grid"></div>
+</section>
+
+<!-- THE RESULTS SECTION -->
+<section id="the-results" class="home-section">
+  <div class="section-heading">
+    <h2>THE RESULTS</h2>
+    <div class="gold-divider"></div>
+    <p>Real people. Real journeys. Inspiring achievements.</p>
+  </div>
+  <div id="homeResultsGrid" class="home-home-grid"></div>
+</section>
+
+<!-- COPY EXISTING STORIES INTO HOME -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const stories = document.querySelectorAll('#stories .story-card');
+  const thenNow = document.getElementById('homeThenNowGrid');
+  const results = document.getElementById('homeResultsGrid');
+
+  if (!thenNow || !results || !stories.length) return;
+
+  stories.forEach(function (story) {
+    const name = story.querySelector('h3');
+    const background = story.querySelector('.story-background');
+    const photos = story.querySelector('.story-pair');
+    const achievements = story.querySelector(
+      '.story-achievements, .story-achievement'
+    );
+
+    if (name && photos) {
+      const card = document.createElement('article');
+      card.className = 'home-home-card';
+
+      const title = document.createElement('h3');
+      title.textContent = name.textContent;
+      card.appendChild(title);
+
+      if (background) {
+        const description = document.createElement('p');
+        description.textContent = background.textContent;
+        card.appendChild(description);
+      }
+
+      card.appendChild(photos.cloneNode(true));
+      thenNow.appendChild(card);
+    }
+
+    if (name && achievements) {
+      const card = document.createElement('article');
+      card.className = 'home-home-card';
+
+      const title = document.createElement('h3');
+      title.textContent = name.textContent;
+      card.appendChild(title);
+
+      card.appendChild(achievements.cloneNode(true));
+      results.appendChild(card);
+    }
+  });
+});
+</script>
+<!-- HOME SECTIONS END -->
   <section class="about" id="about">
   <div class="section-label">GET TO KNOW MVP CLUB</div>
 
