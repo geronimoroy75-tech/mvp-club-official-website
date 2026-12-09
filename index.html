@@ -866,7 +866,45 @@ footer p {
     margin-top: 5px;
   }
 }
-/* END ABOUT DROPDOWN MENU */
+/* MVP CLUB NESTED NAVIGATION */
+
+.nav-subdropdown {
+  width: 100%;
+  border-top: 1px solid rgba(0,0,0,0.12);
+}
+
+.nav-subdropdown-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: transparent;
+  border: 0;
+  color: #101820;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-submenu {
+  display: none;
+  padding: 5px 18px 12px 28px;
+  background: #ffffff;
+}
+
+.nav-subdropdown.open > .nav-submenu {
+  display: block;
+}
+
+.nav-submenu a {
+  display: block;
+  padding: 10px 8px;
+  color: #101820;
+  text-decoration: none;
+  font-size: 15px;
+}/* END ABOUT DROPDOWN MENU */
 </style>
 </head>
 
@@ -876,21 +914,46 @@ footer p {
   <div class="logo">MVP CLUB</div>
   <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
   <nav>
-    <a href="#home">Home</a>
-    <div class="nav-dropdown">
-  <button class="nav-dropdown-toggle" onclick="toggleAboutMenu()">About ▾</button>
+    <a href="#home">HOME</a>
+
+<div class="nav-dropdown">
+  <button class="nav-dropdown-toggle" onclick="toggleAboutMenu()">
+    ABOUT US <span>▼</span>
+  </button>
+
   <div class="nav-dropdown-menu" id="aboutDropdown">
-    <a href="#agg-company">About AGG Group of Companies</a>
-    <a href="#agg-chairman">Visionary President & Chairman</a>
-    <a href="#agg-divisions">Five Business Divisions</a>
-    <a href="#about">About MVP Club</a>
-    <a href="#leadership">Leadership Team</a>
+
+    <a href="#who-we-are">WHO WE ARE</a>
+    <a href="#what-we-do">WHAT WE DO</a>
+
+    <div class="nav-subdropdown">
+      <button class="nav-subdropdown-toggle"
+        onclick="toggleNavSubmenu('communitySubmenu', this)">
+        COMMUNITY <span>▼</span>
+      </button>
+
+      <div class="nav-submenu" id="communitySubmenu">
+        <a href="#community">Our Community</a>
+        <a href="#stories">Success Stories</a>
+        <a href="#lifestyle-travel">Lifestyle / Travel</a>
+      </div>
+    </div>
+
+    <div class="nav-subdropdown">
+      <button class="nav-subdropdown-toggle"
+        onclick="toggleNavSubmenu('companySubmenu', this)">
+        COMPANY <span>▼</span>
+      </button>
+
+      <div class="nav-submenu" id="companySubmenu">
+        <a href="#agg-company">Our Company</a>
+        <a href="#products">Our Products</a>
+        <a href="#business-system">Business System</a>
+      </div>
+    </div>
+
   </div>
 </div>
-    <a href="#blueprint">Blueprint</a>
-    <a href="#community">Community</a>
-    <a href="#stories">Stories</a>
-    <a class="nav-button" href="#join">Join Us</a>
   </nav>
 </header>
 
@@ -2464,6 +2527,13 @@ function toggleMenu() {
   function toggleAboutMenu() {
   const dropdown = document.getElementById("aboutDropdown");
   dropdown.parentElement.classList.toggle("open");
+}
+  function toggleNavSubmenu(id, button) {
+  const submenu = document.getElementById(id);
+  const parent = button.parentElement;
+
+  submenu.classList.toggle("open");
+  parent.classList.toggle("open");
 }
 </script>
   <script>
