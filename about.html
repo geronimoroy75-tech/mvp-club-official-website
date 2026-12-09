@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="About MVP Club and AGG Group of Companies — people, purpose, leadership, and business divisions.">
+<title>About Us | MVP Club</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--navy:#101820;--navy2:#1c2933;--gold:#d9b45b;--cream:#f5efdf;--white:#fff;--muted:#c4c5c6}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none}
+header{position:sticky;top:0;z-index:1000;background:rgba(16,24,32,.97);border-bottom:1px solid rgba(217,180,91,.3);padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:24px;padding:5px 11px;cursor:pointer}
+nav{display:flex;align-items:center;gap:22px}
+nav a,.nav-dropdown-toggle{color:#fff;font-size:13px}
+nav a:hover,.nav-dropdown-toggle:hover{color:var(--gold)}
+.nav-dropdown,.nav-subdropdown{position:relative}
+.nav-dropdown-toggle,.nav-subdropdown-toggle{background:transparent;border:0;color:var(--gold);font-weight:bold;cursor:pointer;padding:9px 4px;font-size:13px}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:245px;background:#fff;border:1px solid var(--gold);border-radius:8px;padding:7px 0;box-shadow:0 8px 20px #0006}
+.nav-dropdown.open>.nav-dropdown-menu{display:block}
+.nav-dropdown-menu>a,.nav-submenu a{display:block;color:#101820;padding:10px 16px;font-size:13px}
+.nav-dropdown-menu a:hover,.nav-submenu a:hover{background:#f4e6bf;color:#101820}
+.nav-subdropdown-toggle{width:100%;display:flex;justify-content:space-between;text-align:left;padding:11px 16px;color:#101820;background:#fff}
+.nav-submenu{display:none;background:#f7f7f7;padding:3px 0 7px 13px}
+.nav-subdropdown.open>.nav-submenu{display:block}
+.nav-subdropdown.open>.nav-subdropdown-toggle{background:#f4e6bf}
+section{padding:76px 7%}
+.section-label{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold;margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:20px}
+.gold-line{height:3px;width:65px;background:var(--gold);margin:20px auto 28px}
+.center{text-align:center}
+.section-copy{max-width:900px;margin:0 auto;color:#d1d5db;font-size:16px;line-height:1.9}
+.section-copy p{margin:0 0 17px}
+.dark-section{background:var(--navy)}
+.alt-section{background:#0b1219}
+.cream-section{background:var(--cream);color:var(--navy);text-align:center}
+.cream-section .section-title{color:var(--navy)}
+.cream-section .section-copy{color:#51565a}
+.company-logo{display:block;width:100%;max-width:380px;height:auto;object-fit:contain;margin:0 auto 28px}
+.chairman-photo{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 28px;border-radius:18px;box-shadow:0 12px 35px #0008}
+.chairman-copy{max-width:850px;margin:auto;text-align:left;color:var(--cream);font-size:16px;line-height:1.8}
+.chairman-copy p{margin-bottom:16px}
+.video-wrap{max-width:850px;margin:35px auto 0;text-align:center}
+.video-wrap video{display:block;width:100%;max-width:800px;height:auto;margin:18px auto;border:2px solid var(--gold);border-radius:14px;background:#000}
+blockquote{max-width:850px;margin:38px auto 0;padding:22px;color:var(--gold);font-family:Georgia,serif;font-size:clamp(20px,3vw,29px);font-style:italic;line-height:1.6;text-align:center}
+.division-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:20px;max-width:1100px;margin:35px auto 0}
+.division-card{border:1px solid #d9b45b66;background:var(--navy2);color:#fff;border-radius:16px;padding:14px;cursor:pointer;transition:.3s}
+.division-card img{width:100%;height:180px;object-fit:contain;border-radius:10px}
+.division-card span{display:block;color:var(--gold);font-weight:bold;font-size:14px;margin:13px 0 7px}
+.division-card small{opacity:.85}
+.division-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 28px #0007}
+.modal{display:none;position:fixed;inset:0;z-index:99999;background:#000d;padding:18px;align-items:center;justify-content:center;overflow-y:auto}
+.modal.open{display:flex}
+.modal-box{position:relative;width:100%;max-width:720px;max-height:90vh;overflow-y:auto;background:#07152d;border:2px solid var(--gold);border-radius:17px;padding:28px;color:#fff;box-shadow:0 0 30px #d9b45844}
+.modal-box h2,.modal-box h3{color:var(--gold)}
+.modal-box p{margin:0 0 15px;line-height:1.8}
+.modal-close{position:sticky;top:0;float:right;background:var(--gold);color:#07152d;border:0;border-radius:50%;width:38px;height:38px;font-size:24px;font-weight:bold;cursor:pointer;z-index:2}
+.division-modal-box{text-align:center;max-width:540px}
+.division-modal-box img{display:block;width:100%;max-height:260px;object-fit:contain;margin:0 auto 18px}
+.division-modal-box p{text-align:left;margin-top:15px}
+.leadership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.leader-card{background:var(--navy2);border:1px solid var(--gold);border-radius:14px;padding:25px 15px;cursor:pointer;transition:.25s}
+.leader-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #d9b45b22}
+.leader-card img{width:180px;height:180px;max-width:100%;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid var(--gold);display:block;margin:0 auto 15px}
+.leader-card h3{font-size:20px;margin:10px 0;color:#fff}
+.leader-card p{color:#d5d9dd;font-size:14px}
+.leader-team-photo{width:100%;max-width:220px;border-radius:18px;border:2px solid var(--gold);display:block;margin:0 auto 30px}
+.leader-modal-box{max-width:900px}
+.leader-modal-heading{text-align:center;margin:8px 0 22px}
+.leader-modal-heading .role{color:var(--gold);font-size:12px;letter-spacing:2px}
+.leader-modal-heading h2{font-size:clamp(24px,4vw,32px);margin:8px 0}
+.leader-modal-heading h3{display:inline-block;background:var(--gold);color:#07152d;padding:8px 18px;border-radius:6px;font-size:18px}
+.leader-modal-photo{display:block;width:170px;height:170px;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid var(--gold);margin:20px auto}
+.leader-modal-copy{max-width:800px;margin:auto;color:#f1f1f1;font-size:16px;line-height:1.8}
+.leader-modal-copy .signoff{text-align:center;color:var(--gold);font-style:italic;margin-top:24px}
+footer{padding:30px 7%;background:#080d12;text-align:center;border-top:1px solid #d9b45b44}
+.footer-logo{color:var(--gold);font-size:22px;font-weight:bold;letter-spacing:3px;margin-bottom:8px}
+footer p{color:#aeb3b8;font-size:12px}
+.footer-links{margin:16px 0}
+.footer-links a{color:var(--muted);margin:0 9px;font-size:12px}
+@media(max-width:760px){
+ header{flex-wrap:wrap;padding:13px 5%}.menu-toggle{display:block}
+ header nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:4px}
+ header nav.open{display:flex}
+ nav>a,.nav-dropdown-toggle{text-align:center;padding:10px}
+ .nav-dropdown{text-align:center}.nav-dropdown-menu{position:static;width:100%;min-width:0;box-shadow:none;margin-top:4px;text-align:left}
+ .nav-subdropdown-toggle{font-size:13px}
+ section{padding:58px 6%}
+ .division-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .division-card{padding:9px}.division-card img{height:125px}.division-card span{font-size:11px}
+ .modal-box{padding:23px 17px}
+ .leader-card{padding:20px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">MVP CLUB</a>
+  <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <nav id="mainNav">
+    <a href="index.html">HOME</a>
+    <div class="nav-dropdown" id="aboutDropdownWrap">
+      <button class="nav-dropdown-toggle" type="button" onclick="toggleAboutMenu()" aria-expanded="false">ABOUT US <span>+</span></button>
+      <div class="nav-dropdown-menu" id="aboutDropdown">
+        <a href="#who-we-are" onclick="closeMenus()">WHO WE ARE</a>
+        <a href="#what-we-do" onclick="closeMenus()">WHAT WE DO</a>
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle" type="button" onclick="toggleNavSubmenu('communitySubmenu',this)">COMMUNITY <span>+</span></button>
+          <div class="nav-submenu" id="communitySubmenu">
+            <a href="community.html#community">Our Community</a>
+            <a href="community.html#stories">Success Stories</a>
+            <a href="community.html#lifestyle-travel">Lifestyle / Travel</a>
+          </div>
+        </div>
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle" type="button" onclick="toggleNavSubmenu('companySubmenu',this)">COMPANY <span>+</span></button>
+          <div class="nav-submenu" id="companySubmenu">
+            <a href="#agg-company" onclick="closeMenus()">Our Company</a>
+            <a href="company.html#products">Our Products</a>
+            <a href="company.html#business-system">Business System</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="who-we-are" class="dark-section center">
+  <div class="section-label">GET TO KNOW MVP CLUB</div>
+  <h1 class="section-title">WHO WE ARE</h1>
+  <div class="gold-line"></div>
+  <div class="section-copy">
+    <p style="font-size:clamp(18px,2.5vw,25px);color:#fff">A community of people committed to growth, purpose, and transformation.</p>
+    <p>MVP Club is more than a community. It is a place where individuals from different backgrounds come together with one purpose: to learn, grow, build meaningful connections, and develop their potential.</p>
+    <p>Through shared learning, leadership, mentorship, and meaningful collaboration, we encourage one another to take action, build confidence, and create a positive impact in the lives of others.</p>
+    <p>We believe that growth becomes more meaningful when people learn together, progress together, and help transform lives together.</p>
+  </div>
+</section>
+
+<section id="what-we-do" class="alt-section center">
+  <div class="section-label">OUR PURPOSE &amp; APPROACH</div>
+  <h2 class="section-title">WHAT WE DO</h2>
+  <div class="gold-line"></div>
+  <div class="division-grid" style="max-width:1000px">
+    <article class="division-card" style="cursor:default">
+      <span>PERSONAL GROWTH</span>
+      <p>Discover your strengths, develop a positive mindset, and unlock the potential within you.</p>
+    </article>
+    <article class="division-card" style="cursor:default">
+      <span>FINANCIAL EDUCATION</span>
+      <p>Learn the value of money, understand financial opportunities, and develop responsible habits.</p>
+    </article>
+    <article class="division-card" style="cursor:default">
+      <span>LEADERSHIP &amp; LEGACY</span>
+      <p>Build meaningful connections, inspire others through your actions, and grow into a leader who creates positive impact.</p>
+    </article>
+  </div>
+  <div class="section-copy" style="margin-top:35px;text-align:left">
+    <h3 style="color:var(--gold);margin-bottom:10px">OUR PURPOSE. OUR APPROACH.</h3>
+    <p>At MVP Club, we believe that meaningful growth begins with the willingness to learn, the courage to take action, and the commitment to become better every day.</p>
+    <h3 style="color:var(--gold);margin:18px 0 8px">1. PERSONAL GROWTH</h3>
+    <p>We encourage individuals to discover their strengths, develop self-confidence, build a positive mindset, and continuously improve themselves. We believe that understanding who you are is an important step toward reaching your potential.</p>
+    <h3 style="color:var(--gold);margin:18px 0 8px">2. FINANCIAL EDUCATION</h3>
+    <p>We promote financial awareness and responsible decision-making. Through learning about money management, saving, financial opportunities, and planning, individuals can develop a better understanding of how to prepare for their future.</p>
+    <h3 style="color:var(--gold);margin:18px 0 8px">3. LEADERSHIP &amp; LEGACY</h3>
+    <p>We develop a culture of leadership, teamwork, mentorship, and shared growth. We encourage people to lead by example, support one another, and create a positive influence that can reach beyond their own achievements.</p>
+    <h3 style="color:var(--gold);margin:18px 0 8px">OUR PURPOSE</h3>
+    <p>We bring these three areas together because we believe that personal development, financial awareness, and responsible leadership can help people create meaningful progress—not only for themselves, but also for the people around them.</p>
+    <p><strong>Learn. Grow. Lead. Make a Difference.</strong></p>
+  </div>
+</section>
+
+<section id="mvp-introduction" class="cream-section">
+  <div class="section-label">GET TO KNOW MVP CLUB</div>
+  <h2 class="section-title">WHAT IS MVP CLUB?</h2>
+  <div class="gold-line"></div>
+  <h3 style="color:#b88a35;text-align:center;font-size:20px;margin:20px auto;line-height:1.5">MORE THAN A COMMUNITY.<br>A PURPOSE TO MAKE A DIFFERENCE.</h3>
+  <div class="section-copy">
+    <p>MVP Club is a community of individuals who believe in growth, learning, leadership, and meaningful connections.</p>
+    <p>We bring people together to share experiences, develop their potential, celebrate progress, and inspire one another to become better.</p>
+    <p><strong>Our purpose is simple: to grow together and make a positive difference in the lives of others.</strong></p>
+  </div>
+</section>
+
+<section id="agg-company" class="dark-section center">
+  <div class="section-label">ABOUT OUR COMPANY</div>
+  <h2 class="section-title">AGG GROUP OF COMPANIES</h2>
+  <p style="color:var(--gold);font-size:16px;font-weight:bold;letter-spacing:2px;margin-bottom:26px">FIVE-IN-ONE BUSINESS CONCEPT</p>
+  <img class="company-logo" src="IMG_9705.JPG" alt="Official AGG Aim Global Group of Companies logo">
+  <div class="section-copy">
+    <p>AGG (AIM Global Group of Companies / Alliance In Motion Global, Incorporated) is a Philippine-founded direct-selling and multi-level marketing conglomerate established in 2006. Led by Founder and Chairman Dr. Ed Cabantog, it operates health and wellness product lines, digital platforms, and franchise ventures across the Philippines and international markets.</p>
+  </div>
+</section>
+
+<section id="agg-chairman" class="dark-section center">
+  <div class="section-label">OUR VISIONARY PRESIDENT &amp; CHAIRMAN</div>
+  <h2 class="section-title">Dr. Ed Cabantog</h2>
+  <img class="chairman-photo" src="IMG_9706%202.jpg" alt="Dr. Eduardo Cabantog, CEO and Visionary President">
+  <div class="chairman-copy">
+    <p>Dr. Ed Cabantog, the visionary leader at the helm of Empowered Consumerism, is a driving force behind the company’s success. His unwavering commitment and passion for empowering lives have set a remarkable course for the company.</p>
+    <p>With a background in healthcare, Dr. Cabantog understands the importance of well-being. Under his leadership, Empowered Consumerism has become a platform for offering health and wellness solutions that enhance lives.</p>
+    <p>He recognizes that financial independence is a vital element of personal and societal progress. With Dr. Cabantog’s visionary leadership, Empowered Consumerism is not only transforming businesses but also transforming lives, one individual at a time.</p>
+  </div>
+  <div class="video-wrap">
+    <h3 style="color:var(--gold);font-size:18px;letter-spacing:2px">A MESSAGE FROM DR. ED CABANTOG</h3>
+    <video controls playsinline preload="metadata">
+      <source src="agg%20website.MP4" type="video/mp4">
+      Your browser does not support the video player.
+    </video>
+  </div>
+  <blockquote>“The future is not a destination. It’s a journey created and shaped by the choices we make today! Welcome to the Era of Economy Designers.”</blockquote>
+</section>
+
+<section id="agg-divisions" class="dark-section center">
+  <div class="section-label">AGG GROUP OF COMPANIES</div>
+  <h2 class="section-title">OUR FIVE BUSINESS DIVISIONS</h2>
+  <p style="color:var(--gold);margin-bottom:30px">Explore the divisions that form the AGG ecosystem.</p>
+  <img src="IMG_9299.jpg" alt="AGG Five Business Divisions" style="display:block;width:100%;max-width:1050px;height:auto;margin:0 auto 35px;border-radius:18px;box-shadow:0 12px 35px #0008">
+  <div class="division-grid">
+    <button class="division-card" data-division="ec"><img src="IMG_9713.JPG" alt="Empowered Consumerism"><span>EMPOWERED CONSUMERISM</span><small>Explore Division</small></button>
+    <button class="division-card" data-division="ovi"><img src="IMG_9709.JPG" alt="OrbiXVictus International"><span>ORBIXVICTUS INTERNATIONAL</span><small>Explore Division</small></button>
+    <button class="division-card" data-division="aefc"><img src="IMG_9710.JPG" alt="Alpha East Franchise Corporation"><span>ALPHA EAST FRANCHISE CORPORATION</span><small>Explore Division</small></button>
+    <button class="division-card" data-division="bibo"><img src="IMG_9711.JPG" alt="BIBO Super App"><span>BIBO SUPER APP</span><small>Explore Division</small></button>
+    <button class="division-card" data-division="eviator"><img src="IMG_9712.JPG" alt="Eviator International"><span>EVIATOR INTERNATIONAL</span><small>Explore Division</small></button>
+  </div>
+</section>
+
+<div id="divisionModal" class="modal" aria-hidden="true">
+  <div class="modal-box division-modal-box" role="dialog" aria-modal="true" aria-labelledby="divisionModalTitle">
+    <button type="button" class="modal-close" data-close="divisionModal" aria-label="Close">&times;</button>
+    <img id="divisionModalImage" src="" alt="">
+    <h2 id="divisionModalTitle"></h2>
+    <p id="divisionModalDescription"></p>
+  </div>
+</div>
+
+<section id="leadership" class="dark-section center">
+  <div class="section-label">THE PEOPLE BEHIND THE VISION</div>
+  <h2 class="section-title">MVP CLUB LEADERSHIP TEAM</h2>
+  <div class="gold-line"></div>
+  <img class="leader-team-photo" src="IMG_8992.WEBP" alt="MVP Club Leadership Team">
+  <p class="section-copy" style="margin-bottom:30px">United by one vision. Committed to learning, leadership, community, and transforming lives.</p>
+  <div class="leadership-grid">
+    <button class="leader-card" type="button" data-leader="founder"><img src="IMG_9011.WEBP" alt="Geronimo Roy"><h3>Geronimo Roy</h3><p>The Founder</p></button>
+    <button class="leader-card" type="button" data-leader="belinda"><img src="IMG_9012.WEBP" alt="Belinda Sumait"><h3>Belinda Sumait</h3><p>Director of Marketing &amp; Finance</p></button>
+    <button class="leader-card" type="button" data-leader="regine"><img src="IMG_9013.WEBP" alt="Regine Felizarta"><h3>Regine Felizarta</h3><p>Director of Community Engagement</p></button>
+    <button class="leader-card" type="button" data-leader="arenz"><img src="IMG_9009.WEBP" alt="Arenz Ghen Escalona"><h3>Arenz Ghen Escalona</h3><p>Director of Training &amp; Development</p></button>
+    <button class="leader-card" type="button" data-leader="jessica"><img src="IMG_9010.WEBP" alt="Jessica Dela Cruz"><h3>Jessica Dela Cruz</h3><p>Director of Recognition &amp; Incentives</p></button>
+  </div>
+</section>
+
+<div id="leaderModal" class="modal" aria-hidden="true">
+  <div class="modal-box leader-modal-box" role="dialog" aria-modal="true" aria-labelledby="leaderModalName">
+    <button type="button" class="modal-close" data-close="leaderModal" aria-label="Close">&times;</button>
+    <div class="leader-modal-heading">
+      <div class="role" id="leaderModalRole"></div>
+      <h2 id="leaderModalName"></h2>
+      <h3 id="leaderModalHeadline"></h3>
+    </div>
+    <img class="leader-modal-photo" id="leaderModalImage" src="" alt="">
+    <div class="leader-modal-copy" id="leaderModalCopy"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-logo">MVP CLUB</div>
+  <p>LEARN. LAUNCH. BUILD. LEAD. TRANSFORM LIVES.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="#who-we-are">About Us</a>
+    <a href="community.html#community">Community</a>
+    <a href="https://www.facebook.com/share/155ATMT8vHh/" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:var(--gold);text-decoration:underline">Visit our Facebook page</a>
+  </div>
+  <p>© 2026 MVP Club. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById("mainNav").classList.toggle("open")}
+function toggleAboutMenu(){
+  const wrap=document.getElementById("aboutDropdownWrap");
+  wrap.classList.toggle("open");
+  const btn=wrap.querySelector(".nav-dropdown-toggle");
+  btn.setAttribute("aria-expanded",wrap.classList.contains("open")?"true":"false");
+  btn.querySelector("span").textContent=wrap.classList.contains("open")?"−":"+";
+}
+function toggleNavSubmenu(id,button){
+  const submenu=document.getElementById(id);
+  const parent=button.parentElement;
+  parent.classList.toggle("open");
+  button.querySelector("span").textContent=parent.classList.contains("open")?"−":"+";
+}
+function closeMenus(){
+  document.getElementById("aboutDropdownWrap").classList.remove("open");
+  document.getElementById("mainNav").classList.remove("open");
+}
+const divisionData={
+ ec:{title:"Empowered Consumerism",image:"IMG_9713.JPG",description:"Empowered Consumerism (EC) is the entrepreneurial and consumer marketing division of AGG Group of companies that empowers individuals to build income opportunities through product distribution, direct selling, leadership development, and a business system centered on health, wellness, and financial growth."},
+ ovi:{title:"OrbiXVictus International",image:"IMG_9709.JPG",description:"OrbiXVictus International (OVI) is a business empowerment and financial solutions division under the AGG Group of Companies ecosystem that provides entrepreneurial opportunities, digital financial services, protection programs, and technology-driven platforms designed to help individuals build income, security, and personal growth."},
+ aefc:{title:"Alpha East Franchise Corporation",image:"IMG_9710.JPG",description:"Alpha East Franchise Corporation (AEFC) is a business and franchise development division under the AGG Group of companies ecosystem that focuses on empowering entrepreneurs through franchise opportunities, leadership development, marketing systems, and business support designed to help individuals build sustainable income and long-term business growth."},
+ bibo:{title:"BIBO Super App",image:"IMG_9711.JPG",description:"B.I.B.O (Business In a Box Opportunity). BIBO Super App is the digital financial services division under the AGG Group of companies ecosystem that provides an all-in-one mobile wallet platform for bills payment, money transfers, e-loading, online transactions, and financial empowerment through technology-driven solutions and income opportunities."},
+ eviator:{title:"Eviator International",image:"IMG_9712.JPG",description:"A travel-tech and travel agency division launched under AGG Group of companies."}
+};
+const leaderData={
+ founder:{name:"GERONIMO ROY",role:"THE FOUNDER — MVP CLUB",headline:"FROM VISION TO FREEDOM",image:"IMG_9011.WEBP",paragraphs:[
+ "Every great journey begins with a vision. But a vision becomes meaningful when we turn it into action and use it to create opportunities for others.",
+ "MVP Club was built with a purpose beyond personal success. It was created to become a blessing to people who have dreams, people who want to grow, and people who aspire to live their best lives.",
+ "I believe that everyone deserves a chance to discover their potential, learn something new, and create a better future. Sometimes, all a person needs is an opportunity, the right guidance, and a community that believes in what they can become.",
+ "For me, leadership is not just about building an organization. It is about building people, developing future leaders, and creating an environment where everyone has the opportunity to grow and make a difference.",
+ "My vision for MVP Club is to see more lives transformed, more dreams pursued, and more people becoming blessings to their families and communities.",
+ "Because true success is not measured only by what we achieve for ourselves, but also by the lives we inspire and the people we help along the way."
+ ],closing:"Let's build a vision. Let's create opportunities. Let's transform lives.",signoff:"— Geronimo Roy, Founder of MVP Club"},
+ belinda:{name:"BELINDA SUMAIT",role:"DIRECTOR OF MARKETING & FINANCE — MVP CLUB",headline:"BE THE OPPORTUNITY SOMEONE BELIEVES IN",image:"IMG_9012.WEBP",paragraphs:[
+ "I believe that every person has a dream, and every dream deserves an opportunity.",
+ "Sometimes, people have the desire to change their lives, but they don't know where to begin. They may lack confidence, guidance, or someone who believes in their potential.",
+ "That's why I believe in the power of sharing opportunities.",
+ "For me, marketing is more than introducing something to people. It's about connecting with people, understanding their dreams, and helping them discover possibilities they may not have seen before.",
+ "And financial growth is not just about earning more. It's also about learning responsibility, making wiser decisions, and building a better future one step at a time.",
+ "Through MVP Club, I want to inspire people to believe that their current situation does not have to define their future. With willingness to learn, consistency, the right guidance, and action, they can take meaningful steps toward the life they dream of.",
+ "My purpose is not just to grow personally, but to help others grow, become more confident, and create opportunities for their families and the people around them.",
+ "Because the greatest fulfillment is knowing that you became part of someone's journey toward a better life."
+ ],closing:"Be the opportunity. Be the encouragement. Be a blessing to others.",signoff:"— Belinda Sumait, Director of Marketing & Finance, MVP Club"},
+ regine:{name:"REGINE FELIZARTA",role:"DIRECTOR OF COMMUNITY ENGAGEMENT — MVP CLUB",headline:"TOGETHER, WE GROW STRONGER",image:"IMG_9013.WEBP",paragraphs:[
+ "I believe that no one should have to walk their journey alone.",
+ "Behind every dream is a person who needs encouragement, support, and a community where they feel they belong.",
+ "For me, building a strong community is more than bringing people together. It's about creating genuine connections, building trust, and making every person feel that they matter.",
+ "At MVP Club, I want everyone to experience the value of belonging to a community that celebrates not only achievements but also small victories, personal progress, and every effort made along the way.",
+ "I believe that when people support one another, encourage each other, and share their experiences, we create an environment where everyone has the chance to grow.",
+ "My purpose is to help build a community where no one feels left behind, where every voice is valued, and where every member is reminded that they are part of something meaningful.",
+ "Because a strong community is not measured by how many people are in it, but by how deeply people care, support, and grow together.",
+ "Let's connect with purpose. Let's grow with one another. Let's build a community that makes a difference."
+ ],signoff:"— Regine Felizarta, Director of Community Engagement, MVP Club"},
+ arenz:{name:"ARENZ GHEN ESCALONA",role:"DIRECTOR OF TRAINING & DEVELOPMENT — MVP CLUB",headline:"LEARN TODAY. BECOME MORE TOMORROW.",image:"IMG_9009.WEBP",paragraphs:[
+ "I believe that every person has the potential to become more than who they are today. Sometimes, what they need is not just an opportunity, but the right knowledge, guidance, and willingness to learn.",
+ "Growth begins when we become open to learning. It happens when we allow ourselves to make mistakes, develop new skills, build confidence, and take action even when things feel unfamiliar.",
+ "At MVP Club, I believe that training is more than sharing information. It is about helping people understand their potential, discover their strengths, and develop the skills they need to move forward.",
+ "My purpose is to help create an environment where learning never stops, where people are encouraged to improve, and where every member has the opportunity to become a confident and capable leader.",
+ "Because true development is not just about what we know. It is about how we apply what we learn and how we use it to help others grow.",
+ "I believe that today's learners can become tomorrow's leaders, and today's small steps can create a lasting impact on many lives.",
+ "Keep learning. Keep growing. Keep becoming the person you are meant to be."
+ ],signoff:"— Arenz Ghen Escalona, Director of Training & Development, MVP Club"},
+ jessica:{name:"JESSICA DELA CRUZ",role:"DIRECTOR OF RECOGNITION & INCENTIVES — MVP CLUB",headline:"EVERY EFFORT DESERVES TO BE CELEBRATED",image:"IMG_9010.WEBP",paragraphs:[
+ "I believe that every achievement has a story behind it — a story of effort, patience, courage, and determination.",
+ "Sometimes, people focus too much on how far they still need to go that they forget to appreciate how far they have already come.",
+ "For me, recognition is more than giving awards or celebrating accomplishments. It is about making people feel seen, valued, and appreciated for the effort they put into their journey.",
+ "At MVP Club, I want every member to understand that their progress matters. Whether it's their first step, first achievement, or a milestone they once thought was impossible, every victory deserves to be celebrated.",
+ "I believe that appreciation inspires people to keep going. A simple recognition can restore confidence, strengthen motivation, and remind someone that their hard work is worth it.",
+ "My purpose is to help create a culture where people celebrate one another, recognize every effort, and find inspiration in each other's success.",
+ "Because when we celebrate others, we remind them that their journey matters and that they are capable of achieving more.",
+ "Recognize the effort. Celebrate the progress. Inspire more victories."
+ ],signoff:"— Jessica Dela Cruz, Director of Recognition & Incentives, MVP Club"}
+};
+
+
+function openModal(id){const el=document.getElementById(id);if(!el)return;el.classList.add("open");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeModal(id){const el=document.getElementById(id);if(!el)return;el.classList.remove("open");el.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+document.querySelectorAll("[data-division]").forEach(btn=>btn.addEventListener("click",()=>{
+ const item=divisionData[btn.dataset.division];if(!item)return;
+ document.getElementById("divisionModalImage").src=item.image;
+ document.getElementById("divisionModalImage").alt=item.title;
+ document.getElementById("divisionModalTitle").textContent=item.title;
+ document.getElementById("divisionModalDescription").textContent=item.description;
+ openModal("divisionModal");
+}));
+document.querySelectorAll("[data-leader]").forEach(btn=>btn.addEventListener("click",()=>{
+ const item=leaderData[btn.dataset.leader];if(!item)return;
+ document.getElementById("leaderModalRole").textContent=item.role;
+ document.getElementById("leaderModalName").textContent=item.name;
+ document.getElementById("leaderModalHeadline").textContent=item.headline||"";
+ document.getElementById("leaderModalImage").src=item.image;
+ document.getElementById("leaderModalImage").alt=item.name;
+ const copy=document.getElementById("leaderModalCopy");copy.replaceChildren();
+ item.paragraphs.forEach(line=>{const p=document.createElement("p");p.textContent=line;copy.appendChild(p)});
+ if(item.closing){const p=document.createElement("p");p.style.cssText="color:var(--gold);font-weight:bold;text-align:center;font-size:18px;margin-top:24px";p.textContent=item.closing;copy.appendChild(p)}
+ const sign=document.createElement("p");sign.className="signoff";sign.textContent=item.signoff;copy.appendChild(sign);
+ openModal("leaderModal");
+}));
+document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>closeModal(btn.dataset.close)));
+document.querySelectorAll(".modal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeModal(modal.id)}));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.querySelectorAll(".modal.open").forEach(modal=>closeModal(modal.id))});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("/mvp-club-official-website/service-worker.js").catch(()=>{});});}
+</script>
+</body>
+</html>
