@@ -312,15 +312,190 @@ footer span {
     padding-top: 48px;
   }
 }
+  /* MVP CLUB NAVIGATION STYLE */
+header {
+  position: relative;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 18px 7%;
+  background: #071629;
+  border-bottom: 1px solid #d6b45c;
+}
+
+header .logo {
+  color: #d6b45c;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+header .menu-toggle {
+  display: none;
+  color: #d6b45c;
+  background: transparent;
+  border: 1px solid #d6b45c;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+header nav a,
+header .nav-dropdown-toggle {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+header .nav-dropdown {
+  position: relative;
+}
+
+header .nav-dropdown-toggle,
+header .nav-subdropdown-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+header .nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  background: #fff;
+  border: 1px solid #d6b45c;
+  border-radius: 6px;
+  z-index: 5001;
+}
+
+header .nav-dropdown.open > .nav-dropdown-menu {
+  display: block;
+}
+
+header .nav-dropdown-menu a {
+  display: block;
+  color: #071629;
+  padding: 12px 15px;
+}
+
+header .nav-subdropdown-toggle {
+  width: 100%;
+  color: #071629;
+  text-align: left;
+  font-weight: bold;
+}
+
+header .nav-submenu {
+  display: none;
+  background: #fff;
+  padding-left: 12px;
+}
+
+header .nav-subdropdown.open > .nav-submenu {
+  display: block;
+}
+
+header nav a:hover,
+header .nav-dropdown-toggle:hover {
+  color: #d6b45c;
+}
+
+@media (max-width: 700px) {
+  header .menu-toggle {
+    display: block;
+  }
+
+  header nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 15px;
+    gap: 5px;
+  }
+
+  header nav.open {
+    display: flex;
+  }
+
+  header .nav-dropdown {
+    width: 100%;
+  }
+
+  header .nav-dropdown-menu {
+    position: static;
+    width: 100%;
+  }
+
+  header .nav-dropdown-menu a {
+    text-align: left;
+  }
+}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">MVP CLUB</div>
-  <a class="home-link" href="index.html">HOME</a>
+
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+    ☰
+  </button>
+
+  <nav>
+    <a href="index.html">HOME</a>
+
+    <div class="nav-dropdown" id="aboutDropdown">
+      <button class="nav-dropdown-toggle" onclick="toggleAboutMenu()">
+        ABOUT US <span>▾</span>
+      </button>
+
+      <div class="nav-dropdown-menu">
+        <a href="index.html#who-we-are">WHO WE ARE</a>
+        <a href="index.html#what-we-do">WHAT WE DO</a>
+
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle"
+            onclick="toggleNavSubmenu('communitySubmenu', this)">
+            COMMUNITY <span>▾</span>
+          </button>
+
+          <div class="nav-submenu" id="communitySubmenu">
+            <a href="index.html#community">Our Community</a>
+            <a href="success-stories.html">Success Stories</a>
+            <a href="index.html#lifestyle-travel">Lifestyle / Travel</a>
+          </div>
+        </div>
+
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle"
+            onclick="toggleNavSubmenu('companySubmenu', this)">
+            COMPANY <span>▾</span>
+          </button>
+
+          <div class="nav-submenu" id="companySubmenu">
+            <a href="our-company.html">Our Company</a>
+            <a href="index.html#products">Our Products</a>
+            <a href="index.html#business-system">Business System</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
 </header>
+
 
 <section class="hero">
   <div class="eyebrow">REAL PEOPLE. REAL JOURNEYS.</div>
@@ -676,6 +851,21 @@ document.addEventListener("keydown", function(event) {
     modal.classList.remove("show");
   }
 });
+  function toggleMenu() {
+  const nav = document.querySelector("header nav");
+  nav.classList.toggle("open");
+}
+  function toggleAboutMenu() {
+  const dropdown = document.getElementById("aboutDropdown");
+  dropdown.parentElement.classList.toggle("open");
+}
+  function toggleNavSubmenu(id, button) {
+  const submenu = document.getElementById(id);
+  const parent = button.parentElement;
+
+  submenu.classList.toggle("open");
+  parent.classList.toggle("open");
+}
 </script>
 
 </body>
