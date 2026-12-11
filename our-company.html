@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="AGG Group of Companies — company profile, chairman, and five business divisions.">
+<title>Our Company | MVP Club</title>
+
+<style>
+:root{
+  --navy:#101820;
+  --navy2:#1c2933;
+  --gold:#d9b45b;
+  --cream:#f5efdf;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  line-height:1.7;
+}
+a{text-decoration:none}
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(16,24,32,.97);
+  border-bottom:1px solid rgba(217,180,91,.3);
+  padding:15px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:18px;
+}
+.logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px}
+.menu-toggle{
+  display:none;background:transparent;border:1px solid var(--gold);
+  color:var(--gold);font-size:24px;padding:5px 11px;cursor:pointer;
+}
+nav{display:flex;align-items:center;gap:22px}
+nav a,.nav-dropdown-toggle{color:#fff;font-size:13px}
+nav a:hover,.nav-dropdown-toggle:hover{color:var(--gold)}
+.nav-dropdown,.nav-subdropdown{position:relative}
+.nav-dropdown-toggle,.nav-subdropdown-toggle{
+  background:transparent;border:0;color:var(--gold);
+  font-weight:bold;cursor:pointer;padding:9px 4px;font-size:13px;
+}
+.nav-dropdown-menu{
+  display:none;position:absolute;top:100%;left:0;min-width:245px;
+  background:#fff;border:1px solid var(--gold);border-radius:8px;
+  padding:7px 0;box-shadow:0 8px 20px #0006;
+}
+.nav-dropdown.open>.nav-dropdown-menu{display:block}
+.nav-dropdown-menu>a,.nav-submenu a{
+  display:block;color:#101820;padding:10px 16px;font-size:13px;
+}
+.nav-dropdown-menu a:hover,.nav-submenu a:hover{background:#f4e6bf;color:#101820}
+.nav-subdropdown-toggle{
+  width:100%;display:flex;justify-content:space-between;
+  text-align:left;padding:11px 16px;color:#101820;background:#fff;
+}
+.nav-submenu{display:none;background:#f7f7f7;padding:3px 0 7px 13px}
+.nav-subdropdown.open>.nav-submenu{display:block}
+.nav-subdropdown.open>.nav-subdropdown-toggle{background:#f4e6bf}
+
+section{padding:76px 7%}
+.section-label{
+  color:var(--gold);font-size:12px;letter-spacing:3px;
+  font-weight:bold;margin-bottom:12px;
+}
+.section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:20px}
+.gold-line{height:3px;width:65px;background:var(--gold);margin:20px auto 28px}
+.center{text-align:center}
+.section-copy{
+  max-width:900px;margin:0 auto;color:#d1d5db;
+  font-size:16px;line-height:1.9;
+}
+.section-copy p{margin:0 0 17px}
+.dark-section{background:var(--navy)}
+.alt-section{background:#0b1219}
+.company-logo{
+  display:block;width:100%;max-width:380px;height:auto;
+  object-fit:contain;margin:0 auto 28px;
+}
+.chairman-photo{
+  display:block;width:100%;max-width:520px;height:auto;
+  margin:0 auto 28px;border-radius:18px;box-shadow:0 12px 35px #0008;
+}
+.chairman-copy{
+  max-width:850px;margin:auto;text-align:left;
+  color:var(--cream);font-size:16px;line-height:1.8;
+}
+.chairman-copy p{margin-bottom:16px}
+.video-wrap{max-width:850px;margin:35px auto 0;text-align:center}
+.video-wrap video{
+  display:block;width:100%;max-width:800px;height:auto;
+  margin:18px auto;border:2px solid var(--gold);
+  border-radius:14px;background:#000;
+}
+blockquote{
+  max-width:850px;margin:38px auto 0;padding:22px;
+  color:var(--gold);font-family:Georgia,serif;
+  font-size:clamp(20px,3vw,29px);font-style:italic;
+  line-height:1.6;text-align:center;
+}
+.division-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  gap:20px;max-width:1100px;margin:35px auto 0;
+}
+.division-card{
+  border:1px solid #d9b45b66;background:var(--navy2);
+  color:#fff;border-radius:16px;padding:14px;cursor:pointer;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.division-card img{
+  width:100%;height:180px;object-fit:contain;border-radius:10px;
+}
+.division-card span{
+  display:block;color:var(--gold);font-weight:bold;
+  font-size:14px;margin:13px 0 7px;
+}
+.division-card small{opacity:.85}
+.division-card:hover{
+  transform:translateY(-6px);border-color:var(--gold);
+  box-shadow:0 12px 28px #0007;
+}
+.modal{
+  display:none;position:fixed;inset:0;z-index:99999;
+  background:#000d;padding:18px;align-items:center;
+  justify-content:center;overflow-y:auto;
+}
+.modal.open{display:flex;animation:modalFade .25s ease}
+.modal-box{
+  position:relative;width:100%;max-width:720px;max-height:90vh;
+  overflow-y:auto;background:#07152d;border:2px solid var(--gold);
+  border-radius:17px;padding:28px;color:#fff;
+  box-shadow:0 0 30px #d9b45844;
+  animation:modalPop .3s ease;
+}
+.modal-box h2,.modal-box h3{color:var(--gold)}
+.modal-box p{margin:0 0 15px;line-height:1.8}
+.division-modal-box{text-align:center;max-width:540px}
+.division-modal-box img{
+  display:block;width:100%;max-height:260px;
+  object-fit:contain;margin:0 auto 18px;
+}
+.division-modal-box p{text-align:left;margin-top:15px}
+.modal-close{
+  position:sticky;top:0;float:right;background:var(--gold);
+  color:#07152d;border:0;border-radius:50%;width:38px;
+  height:38px;font-size:24px;font-weight:bold;cursor:pointer;z-index:2;
+}
+footer{
+  padding:30px 7%;background:#080d12;text-align:center;
+  border-top:1px solid #d9b45b44;
+}
+.footer-logo{color:var(--gold);font-size:22px;font-weight:bold;letter-spacing:3px;margin-bottom:8px}
+footer p{color:#aeb3b8;font-size:12px}
+.footer-links{margin:16px 0}
+.footer-links a{color:#c4c5c6;margin:0 9px;font-size:12px}
+
+/* Smooth page and section motion */
+.motion-ready .reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.motion-ready .reveal.visible{opacity:1;transform:translateY(0)}
+body{animation:pageFade .65s ease both}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes modalPop{from{transform:scale(.94)}to{transform:scale(1)}}
+
+@media(max-width:760px){
+  header{flex-wrap:wrap;padding:13px 5%}
+  .menu-toggle{display:block}
+  header nav{
+    display:none;width:100%;flex-direction:column;
+    align-items:stretch;gap:4px;
+  }
+  header nav.open{display:flex}
+  nav>a,.nav-dropdown-toggle{text-align:center;padding:10px}
+  .nav-dropdown{text-align:center}
+  .nav-dropdown-menu{
+    position:static;width:100%;min-width:0;
+    box-shadow:none;margin-top:4px;text-align:left;
+  }
+  .nav-subdropdown-toggle{font-size:13px}
+  section{padding:58px 6%}
+  .division-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .division-card{padding:9px}
+  .division-card img{height:125px}
+  .division-card span{font-size:11px}
+  .modal-box{padding:23px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  ,::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="index.html">MVP CLUB</a>
+  <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <nav id="mainNav">
+    <a href="index.html">HOME</a>
+    <div class="nav-dropdown" id="aboutDropdownWrap">
+      <button class="nav-dropdown-toggle" type="button" onclick="toggleAboutMenu()" aria-expanded="false">
+        ABOUT US <span>+</span>
+      </button>
+      <div class="nav-dropdown-menu" id="aboutDropdown">
+        <a href="about.html#who-we-are" onclick="closeMenus()">WHO WE ARE</a>
+        <a href="about.html#what-we-do" onclick="closeMenus()">WHAT WE DO</a>
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle" type="button" onclick="toggleNavSubmenu('communitySubmenu',this)">
+            COMMUNITY <span>+</span>
+          </button>
+          <div class="nav-submenu" id="communitySubmenu">
+            <a href="community.html#community">Our Community</a>
+            <a href="community.html#stories">Success Stories</a>
+            <a href="community.html#lifestyle-travel">Lifestyle / Travel</a>
+          </div>
+        </div>
+        <div class="nav-subdropdown">
+          <button class="nav-subdropdown-toggle" type="button" onclick="toggleNavSubmenu('companySubmenu',this)">
+            COMPANY <span>+</span>
+          </button>
+          <div class="nav-submenu" id="companySubmenu">
+            <a href="our-company.html" onclick="closeMenus()">Our Company</a>
+            <a href="company.html#products" onclick="closeMenus()">Our Products</a>
+            <a href="company.html#business-system" onclick="closeMenus()">Business System</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="dark-section center reveal">
+  <div class="section-label">ABOUT OUR COMPANY</div>
+  <h1 class="section-title">AGG GROUP OF COMPANIES</h1>
+  <div class="gold-line"></div>
+  <p style="color:var(--gold);font-size:16px;font-weight:bold;letter-spacing:2px;margin-bottom:26px">
+    FIVE-IN-ONE BUSINESS CONCEPT
+  </p>
+  <img class="company-logo" src="IMG_9705.JPG" alt="Official AGG Aim Global Group of Companies logo">
+  <div class="section-copy">
+    <p>AGG (AIM Global Group of Companies / Alliance In Motion Global, Incorporated) is a Philippine-founded direct-selling and multi-level marketing conglomerate established in 2006. Led by Founder and Chairman Dr. Ed Cabantog, it operates health and wellness product lines, digital platforms, and franchise ventures across the Philippines and international markets.</p>
+  </div>
+</section>
+
+<section class="alt-section center reveal">
+  <div class="section-label">OUR VISIONARY PRESIDENT &amp; CHAIRMAN</div>
+  <h2 class="section-title">Dr. Ed Cabantog</h2>
+  <div class="gold-line"></div>
+  <img class="chairman-photo" src="IMG_9706%202.jpg" alt="Dr. Eduardo Cabantog, CEO and Visionary President">
+  <div class="chairman-copy">
+    <p>Dr. Ed Cabantog, the visionary leader at the helm of Empowered Consumerism, is a driving force behind the company’s success. His unwavering commitment and passion for empowering lives have set a remarkable course for the company.</p>
+    <p>With a background in healthcare, Dr. Cabantog understands the importance of well-being. Under his leadership, Empowered Consumerism has become a platform for offering health and wellness solutions that enhance lives.</p>
+    <p>He recognizes that financial independence is a vital element of personal and societal progress. With Dr. Cabantog’s visionary leadership, Empowered Consumerism is not only transforming businesses but also transforming lives, one individual at a time.</p>
+  </div>
+  <div class="video-wrap">
+    <h3 style="color:var(--gold);font-size:18px;letter-spacing:2px">A MESSAGE FROM DR. ED CABANTOG</h3>
+    <video controls playsinline preload="metadata">
+      <source src="agg%20website.MP4" type="video/mp4">
+      Your browser does not support the video player.
+    </video>
+  </div>
+  <blockquote>“The future is not a destination. It’s a journey created and shaped by the choices we make today! Welcome to the Era of Economy Designers.”</blockquote>
+</section>
+
+<section class="dark-section center reveal">
+  <div class="section-label">AGG GROUP OF COMPANIES</div>
+  <h2 class="section-title">OUR FIVE BUSINESS DIVISIONS</h2>
+  <div class="gold-line"></div>
+  <p style="color:var(--gold);margin-bottom:30px">Explore the divisions that form the AGG ecosystem.</p>
+  <img src="IMG_9299.jpg" alt="AGG Five Business Divisions"
+       style="display:block;width:100%;max-width:1050px;height:auto;margin:0 auto 35px;border-radius:18px;box-shadow:0 12px 35px #0008">
+  <div class="division-grid">
+    <button class="division-card" data-division="ec">
+      <img src="IMG_9713.JPG" alt="Empowered Consumerism">
+      <span>EMPOWERED CONSUMERISM</span><small>Explore Division</small>
+    </button>
+    <button class="division-card" data-division="ovi">
+      <img src="IMG_9709.JPG" alt="OrbiXVictus International">
+      <span>ORBIXVICTUS INTERNATIONAL</span><small>Explore Division</small>
+    </button>
+    <button class="division-card" data-division="aefc">
+      <img src="IMG_9710.JPG" alt="Alpha East Franchise Corporation">
+      <span>ALPHA EAST FRANCHISE CORPORATION</span><small>Explore Division</small>
+    </button>
+    <button class="division-card" data-division="bibo">
+      <img src="IMG_9711.JPG" alt="BIBO Super App">
+      <span>BIBO SUPER APP</span><small>Explore Division</small>
+    </button>
+    <button class="division-card" data-division="eviator">
+      <img src="IMG_9712.JPG" alt="Eviator International">
+      <span>EVIATOR INTERNATIONAL</span><small>Explore Division</small>
+    </button>
+  </div>
+</section>
+
+<div id="divisionModal" class="modal" aria-hidden="true">
+  <div class="modal-box division-modal-box" role="dialog" aria-modal="true" aria-labelledby="divisionModalTitle">
+    <button type="button" class="modal-close" data-close="divisionModal" aria-label="Close">&times;</button>
+    <img id="divisionModalImage" src="" alt="">
+    <h2 id="divisionModalTitle"></h2>
+    <p id="divisionModalDescription"></p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-logo">MVP CLUB</div>
+  <p>LEARN. LAUNCH. BUILD. LEAD. TRANSFORM LIVES.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-company.html">Our Company</a>
+    <a href="community.html#community">Community</a>
+    <a href="https://www.facebook.com/share/155ATMT8vHh/" target="_blank" rel="noopener noreferrer"
+       style="font-weight:bold;color:var(--gold);text-decoration:underline">Visit our Facebook page</a>
+  </div>
+  <p>© 2026 MVP Club. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("mainNav").classList.toggle("open");
+}
+function toggleAboutMenu(){
+  const wrap=document.getElementById("aboutDropdownWrap");
+  wrap.classList.toggle("open");
+  const btn=wrap.querySelector(".nav-dropdown-toggle");
+  btn.setAttribute("aria-expanded",wrap.classList.contains("open")?"true":"false");
+  btn.querySelector("span").textContent=wrap.classList.contains("open")?"−":"+";
+}
+function toggleNavSubmenu(id,button){
+  const parent=button.parentElement;
+  parent.classList.toggle("open");
+  button.querySelector("span").textContent=parent.classList.contains("open")?"−":"+";
+}
+function closeMenus(){
+  document.getElementById("aboutDropdownWrap").classList.remove("open");
+  document.getElementById("mainNav").classList.remove("open");
+}
+
+const divisionData={
+ ec:{
+  title:"Empowered Consumerism",
+  image:"IMG_9713.JPG",
+  description:"Empowered Consumerism (EC) is the entrepreneurial and consumer marketing division of AGG Group of companies that empowers individuals to build income opportunities through product distribution, direct selling, leadership development, and a business system centered on health, wellness, and financial growth."
+ },
+ ovi:{
+  title:"OrbiXVictus International",
+  image:"IMG_9709.JPG",
+  description:"OrbiXVictus International (OVI) is a business empowerment and financial solutions division under the AGG Group of Companies ecosystem that provides entrepreneurial opportunities, digital financial services, protection programs, and technology-driven platforms designed to help individuals build income, security, and personal growth."
+ },
+ aefc:{
+  title:"Alpha East Franchise Corporation",
+  image:"IMG_9710.JPG",
+  description:"Alpha East Franchise Corporation (AEFC) is a business and franchise development division under the AGG Group of companies ecosystem that focuses on empowering entrepreneurs through franchise opportunities, leadership development, marketing systems, and business support designed to help individuals build sustainable income and long-term business growth."
+ },
+ bibo:{
+  title:"BIBO Super App",
+  image:"IMG_9711.JPG",
+  description:"B.I.B.O (Business In a Box Opportunity). BIBO Super App is the digital financial services division under the AGG Group of companies ecosystem that provides an all-in-one mobile wallet platform for bills payment, money transfers, e-loading, online transactions, and financial empowerment through technology-driven solutions and income opportunities."
+ },
+ eviator:{
+  title:"Eviator International",
+  image:"IMG_9712.JPG",
+  description:"A travel-tech and travel agency division launched under AGG Group of companies."
+ }
+};
+
+function openModal(){
+  const modal=document.getElementById("divisionModal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){
+  const modal=document.getElementById("divisionModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+
+document.querySelectorAll("[data-division]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const item=divisionData[btn.dataset.division];
+    if(!item)return;
+    document.getElementById("divisionModalImage").src=item.image;
+    document.getElementById("divisionModalImage").alt=item.title;
+    document.getElementById("divisionModalTitle").textContent=item.title;
+    document.getElementById("divisionModalDescription").textContent=item.description;
+    openModal();
+  });
+});
+
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click",closeModal);
+});
+document.getElementById("divisionModal").addEventListener("click",event=>{
+  if(event.target.id==="divisionModal")closeModal();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeModal();
+});
+
+/* Reveal sections smoothly as they enter the screen */
+document.body.classList.add("motion-ready");
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(section=>{
+  revealObserver.observe(section);
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("/mvp-club-official-website/service-worker.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
