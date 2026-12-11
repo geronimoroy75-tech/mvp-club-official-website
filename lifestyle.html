@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifestyle & Travel | MVP Club</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+header {
+    background: #06101f;
+    border-bottom: 1px solid #c9a44c;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #d9b65d;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    color: #d9b65d;
+    border: 1px solid #c9a44c;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a,
+.about-button {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+nav a:hover,
+.about-button:hover {
+    color: #d9b65d;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    background: #ffffff;
+    padding: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+.nav-dropdown.open > .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-dropdown-menu a,
+.submenu-button {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    color: #102039;
+    text-align: left;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-dropdown-menu a:hover,
+.submenu-button:hover {
+    background: #f0eadb;
+    color: #9a7424;
+}
+
+.nav-subdropdown {
+    position: relative;
+}
+
+.submenu-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-submenu {
+    display: none;
+    background: #f5f5f5;
+}
+
+.nav-subdropdown.open > .nav-submenu {
+    display: block;
+}
+
+.nav-submenu a {
+    padding-left: 30px;
+    font-weight: normal;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: linear-gradient(135deg, #071426, #102b49);
+    border-bottom: 1px solid rgba(201,164,76,.3);
+}
+
+.hero-label {
+    color: #d9b65d;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    color: #e5c36c;
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #d5dce6;
+    font-size: 15px;
+}
+
+.section-heading {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.section-heading h2 {
+    color: #e5c36c;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #bdc8d6;
+    font-size: 14px;
+}
+
+.video-list {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 10px 20px 65px;
+}
+
+.video-card {
+    background: #0d2038;
+    border: 1px solid rgba(201,164,76,.45);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.video-info {
+    padding: 20px 22px 15px;
+}
+
+.video-number {
+    color: #c9a44c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.video-info h3 {
+    color: #e5c36c;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.video-info p {
+    color: #c5cfdb;
+    font-size: 14px;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    max-height: 620px;
+    background: #000000;
+    object-fit: contain;
+}
+
+.closing {
+    text-align: center;
+    padding: 45px 20px 60px;
+    background: #06101f;
+    border-top: 1px solid rgba(201,164,76,.4);
+}
+
+.closing h2 {
+    color: #e5c36c;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.closing p {
+    color: #c5cfdb;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background: #030a13;
+    color: #9daaba;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 13px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #071426;
+        padding: 15px 20px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid #c9a44c;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+
+    nav > a,
+    .about-button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px 8px;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        margin: 0 0 8px;
+    }
+
+    .nav-submenu {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 55px 18px 42px;
+    }
+
+    .video-list {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .video-info h3 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">MVP CLUB</a>
+
+    <button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+        <a href="index.html">HOME</a>
+
+        <div class="nav-dropdown" id="aboutDropdown">
+            <button class="about-button" onclick="toggleAboutMenu()">
+                ABOUT US ▼
+            </button>
+
+            <div class="nav-dropdown-menu">
+                <a href="index.html">WHO WE ARE</a>
+                <a href="index.html">WHAT WE DO</a>
+
+                <div class="nav-subdropdown">
+                    <button class="submenu-button" onclick="toggleNavSubmenu('communitySubmenu', this)">
+                        COMMUNITY <span>＋</span>
+                    </button>
+                    <div class="nav-submenu" id="communitySubmenu">
+                        <a href="index.html">Our Community</a>
+                        <a href="success-stories.html">Success Stories</a>
+                        <a href="lifestyle.html">Lifestyle / Travel</a>
+                    </div>
+                </div>
+
+                <div class="nav-subdropdown">
+                    <button class="submenu-button" onclick="toggleNavSubmenu('companySubmenu', this)">
+                        COMPANY <span>＋</span>
+                    </button>
+                    <div class="nav-submenu" id="companySubmenu">
+                        <a href="our-company.html">Our Company</a>
+                        <a href="index.html">Our Products</a>
+                        <a href="index.html">Business System</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-label">MVP CLUB COMMUNITY</div>
+    <h1>LIFESTYLE & TRAVEL</h1>
+    <p>
+        Beyond business, we celebrate life, explore new places,
+        build friendships, and create beautiful memories together.
+    </p>
+</section>
+
+<section class="section-heading">
+    <h2>Life Is Meant to Be Experienced</h2>
+    <p>Every journey becomes more meaningful when shared together.</p>
+</section>
+
+<main class="video-list">
+
+    <article class="video-card">
+        <div class="video-info">
+            <div class="video-number">LIFESTYLE VIDEO 01</div>
+            <h3>Beautiful Moments, Lasting Memories</h3>
+            <p>Moments worth remembering and experiences we will always treasure.</p>
+        </div>
+        <video controls playsinline preload="metadata">
+            <source src="lifestyle-videos/lifestyle-1.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </article>
+
+    <article class="video-card">
+        <div class="video-info">
+            <div class="video-number">LIFESTYLE VIDEO 02</div>
+            <h3>Adventures Beyond Expectations</h3>
+            <p>Discovering new places and enjoying every adventure along the way.</p>
+        </div>
+        <video controls playsinline preload="metadata">
+            <source src="lifestyle-videos/lifestyle-2.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </article>
+
+    <article class="video-card">
+        <div class="video-info">
+            <div class="video-number">LIFESTYLE VIDEO 03</div>
+            <h3>Together We Create Memories</h3>
+            <p>Sharing laughter, friendship, and unforgettable moments as one community.</p>
+        </div>
+        <video controls playsinline preload="metadata">
+            <source src="lifestyle-videos/lifestyle-3.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </article>
+
+    <article class="video-card">
+        <div class="video-info">
+            <div class="video-number">LIFESTYLE VIDEO 04</div>
+            <h3>Life Is Better Together</h3>
+            <p>Celebrating connection, friendship, and the joy of being together.</p>
+        </div>
+        <video controls playsinline preload="metadata">
+            <source src="lifestyle-videos/lifestyle-4.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </article>
+
+    <article class="video-card">
+        <div class="video-info">
+            <div class="video-number">LIFESTYLE VIDEO 05</div>
+            <h3>Experiences That Inspire</h3>
+            <p>Creating experiences that motivate us to dream bigger and live better.</p>
+        </div>
+        <video controls playsinline preload="metadata">
+            <source src="lifestyle-videos/lifestyle-5.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+    </article>
+
+</main>
+
+<section class="closing">
+    <h2>BUILD CONNECTIONS. CREATE MEMORIES.</h2>
+    <p>More than a community. A lifestyle of growth, friendship, and shared experiences.</p>
+</section>
+
+<footer>
+    © 2026 MVP CLUB. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("mainNav").classList.toggle("open");
+}
+
+function toggleAboutMenu() {
+    document.getElementById("aboutDropdown").classList.toggle("open");
+}
+
+function toggleNavSubmenu(id, button) {
+    const submenu = document.getElementById(id);
+    const parent = button.parentElement;
+
+    submenu.classList.toggle("open");
+    parent.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
