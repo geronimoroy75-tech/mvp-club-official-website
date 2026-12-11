@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVP Club | Success Stories</title>
+
+<style>
+:root {
+  --navy: #071629;
+  --navy-light: #102640;
+  --gold: #d6b45c;
+  --gold-light: #f3d98e;
+  --white: #ffffff;
+  --muted: #c4cbd5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+header {
+  width: 100%;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(214,180,92,.25);
+  background: rgba(7,22,41,.96);
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-link {
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.home-link:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.hero .eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  color: var(--gold-light);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.stories-section {
+  padding: 25px 0 55px;
+}
+
+.section-heading {
+  text-align: center;
+  padding: 0 20px 30px;
+}
+
+.section-heading h2 {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.carousel-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.story-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 15px 6% 30px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--navy-light);
+}
+
+.story-carousel::-webkit-scrollbar {
+  height: 7px;
+}
+
+.story-carousel::-webkit-scrollbar-track {
+  background: var(--navy-light);
+}
+
+.story-carousel::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+.story-card {
+  flex: 0 0 245px;
+  scroll-snap-align: start;
+  background: var(--navy-light);
+  border: 1px solid rgba(214,180,92,.35);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+
+.story-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-info {
+  padding: 17px 15px 20px;
+  min-height: 125px;
+}
+
+.story-number {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.story-info h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.story-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.more-section {
+  text-align: center;
+  padding: 35px 20px 85px;
+}
+
+.more-section p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.more-button {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--navy);
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: .3px;
+  transition: .3s;
+}
+
+.more-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(214,180,92,.25);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0,0,0,.82);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+  animation: fadeIn .3s ease;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--navy-light);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 45px 25px;
+  text-align: center;
+  animation: popIn .3s ease;
+}
+
+.modal-content h2 {
+  color: var(--gold-light);
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+footer {
+  border-top: 1px solid rgba(214,180,92,.25);
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 17px 5%;
+  }
+
+  .story-card {
+    flex-basis: 220px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MVP CLUB</div>
+  <a class="home-link" href="index.html">HOME</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">REAL PEOPLE. REAL JOURNEYS.</div>
+  <h1>SUCCESS STORIES</h1>
+  <p>
+    Every journey has a story. Discover the experiences,
+    determination, and transformation of our MVP Club members.
+  </p>
+</section>
+
+<section class="stories-section">
+  <div class="section-heading">
+    <h2>Meet Our Success Stories</h2>
+    <p>Swipe left or right to discover more inspiring journeys.</p>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="story-carousel">
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985627/6251544427066715287.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 01</div>
+          <h3>Geronimo Roy</h3>
+          <p>Former OFW Japan<br>Machine Operator</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985620/3997386758197637705.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 02</div>
+          <h3>Belinda Sumait</h3>
+          <p>Former OFW Abu Dhabi<br>Teacher Assistant</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985574/-5206315914991243912.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 03</div>
+          <h3>Jecka Dela Cruz</h3>
+          <p>Former OFW Germany<br>Nurse</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985594/1756535921109271393.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 04</div>
+          <h3>Venus Antonio</h3>
+          <p>Former OFW Jordan<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985574/-4540278382688300809.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 05</div>
+          <h3>Junne Lirit</h3>
+          <p>Former OFW Qatar<br>Branch Manager</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985521/-7511785452307538352.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 06</div>
+          <h3>Edmer Garsota</h3>
+          <p>Former OFW Dubai<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985620/7039690078185184160.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 07</div>
+          <h3>Maricks Jagonal</h3>
+          <p>Former OFW Qatar &amp; Saudi<br>Construction Worker</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985621/6080153226750497942.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 08</div>
+          <h3>Catherine Khan</h3>
+          <p>Former OFW Kuwait &amp; Saudi<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985503/-1395762884157480744.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 09</div>
+          <h3>Noy Ramos</h3>
+          <p>Former OFW Saudi<br>Store Manager</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985586/2903886387342281792.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 10</div>
+          <h3>Arenz Ghen Escalona</h3>
+          <p>Former Bagger<br>Financial Advisor</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985557/827589848104568745.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 11</div>
+          <h3>Joyce Malbas</h3>
+          <p>Former Nurse</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985534/-7273509343927141856.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 12</div>
+          <h3>Jelourd Paneling</h3>
+          <p>Former Mang Inasal Crew</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985518/-2958607437391316433.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 13</div>
+          <h3>John Michael Paciente</h3>
+          <p>Former Construction Worker</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985552/1585953996716010561.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 14</div>
+          <h3>Mitch Dumaguio</h3>
+          <p>Former Receptionist</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985516/-5634940990714660410.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 15</div>
+          <h3>Jonil Uy</h3>
+          <p>Former Grade 12 Student</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985622/3334976681026007354.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 16</div>
+          <h3>Jinalyn Calderon</h3>
+          <p>Former OFW Qatar, Saudi, UAE &amp; Oman<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985618/5084706343251447347.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 17</div>
+          <h3>Desiree DeLeon</h3>
+          <p>Former OFW Israel<br>Care Giver</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985599/-4196525865967121136.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 18</div>
+          <h3>Liza Schexsnayder</h3>
+          <p>Resident in Utah, USA<br>Business Owner</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985545/-4041287830708183043.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 19</div>
+          <h3>Shella Mae</h3>
+          <p>Current OFW Singapore<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796985530/-5338893218305436888.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 20</div>
+          <h3>Armi Dapula</h3>
+          <p>Current OFW Hong Kong<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796988775/3688748838960742638.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 21</div>
+          <h3>Noor Guilay</h3>
+          <p>Former OFW Qatar, Kuwait &amp; Bahrain<br>Domestic Helper</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="https://res.cloudinary.com/ojkz5ibk/video/upload/v1796988770/6631871481203503025.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="story-info">
+          <div class="story-number">SUCCESS STORY 22</div>
+          <h3>Linda Baguel</h3>
+          <p>Former OFW Kuwait<br>Hair Dresser in Salon</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="more-section">
+  <p>There are more inspiring moments to discover.</p>
+  <button class="more-button" id="openMore">
+    Want to See More? Click Here!
+  </button>
+</section>
+
+<div class="modal" id="moreModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeMore" aria-label="Close">&times;</button>
+    <h2>More MVP Club Moments</h2>
+    <p>
+      More inspiring moments and memories are coming soon.
+      Stay connected with MVP Club!
+    </p>
+  </div>
+</div>
+
+<footer>
+  © <span>2026 MVP Club</span>. All Rights Reserved.
+</footer>
+
+<script>
+const modal = document.getElementById("moreModal");
+const openButton = document.getElementById("openMore");
+const closeButton = document.getElementById("closeMore");
+
+openButton.addEventListener("click", function() {
+  modal.classList.add("show");
+});
+
+closeButton.addEventListener("click", function() {
+  modal.classList.remove("show");
+});
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    modal.classList.remove("show");
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    modal.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>
