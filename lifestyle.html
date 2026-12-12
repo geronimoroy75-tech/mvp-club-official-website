@@ -382,68 +382,118 @@ footer {
     <p>Every journey becomes more meaningful when shared together.</p>
 </section>
 
-<main class="video-list">
+<main class="video-list" style="max-width:900px;margin:0 auto;padding:30px 18px 65px;">
 
-    <article class="video-card">
-        <div class="video-info">
-            <div class="video-number">LIFESTYLE VIDEO 01</div>
-            <h3>Beautiful Moments, Lasting Memories</h3>
-            <p>Moments worth remembering and experiences we will always treasure.</p>
+    <section style="background:#0d2038;border:1px solid #c9a44c;border-radius:14px;padding:15px;margin-bottom:30px;">
+
+        <div style="text-align:center;padding:10px 5px 18px;">
+            <div style="color:#c9a44c;font-size:12px;letter-spacing:3px;margin-bottom:8px;">
+                FEATURED EXPERIENCE
+            </div>
+            <h2 style="color:#e5c36c;font-size:25px;margin-bottom:8px;">
+                Lifestyle & Travel Videos
+            </h2>
+            <p style="color:#c5cfdb;font-size:14px;">
+                Explore our moments, adventures, and memories together.
+            </p>
         </div>
-        <video controls playsinline preload="metadata">
-            <source src="lifestyle-videos/lifestyle-1.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </article>
 
-    <article class="video-card">
-        <div class="video-info">
-            <div class="video-number">LIFESTYLE VIDEO 02</div>
-            <h3>Adventures Beyond Expectations</h3>
-            <p>Discovering new places and enjoying every adventure along the way.</p>
+        <div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden;">
+            <iframe
+                id="featuredPlayer"
+                name="featuredPlayer"
+                src="https://www.youtube-nocookie.com/embed/DN5okNfc6UY"
+                title="MVP Club Lifestyle Featured Video"
+                style="width:100%;height:100%;border:0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
         </div>
-        <video controls playsinline preload="metadata">
-            <source src="lifestyle-videos/lifestyle-2.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </article>
 
-    <article class="video-card">
-        <div class="video-info">
-            <div class="video-number">LIFESTYLE VIDEO 03</div>
-            <h3>Together We Create Memories</h3>
-            <p>Sharing laughter, friendship, and unforgettable moments as one community.</p>
-        </div>
-        <video controls playsinline preload="metadata">
-            <source src="lifestyle-videos/lifestyle-3.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </article>
+        <p style="color:#e5c36c;text-align:center;font-size:13px;margin-top:12px;">
+            Select a video below to watch
+        </p>
+    </section>
 
-    <article class="video-card">
-        <div class="video-info">
-            <div class="video-number">LIFESTYLE VIDEO 04</div>
-            <h3>Life Is Better Together</h3>
-            <p>Celebrating connection, friendship, and the joy of being together.</p>
-        </div>
-        <video controls playsinline preload="metadata">
-            <source src="lifestyle-videos/lifestyle-4.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </article>
+    <h2 style="color:#e5c36c;text-align:center;font-size:25px;margin-bottom:22px;">
+        EXPLORE OUR VIDEOS
+    </h2>
 
-    <article class="video-card">
-        <div class="video-info">
-            <div class="video-number">LIFESTYLE VIDEO 05</div>
-            <h3>Experiences That Inspire</h3>
-            <p>Creating experiences that motivate us to dream bigger and live better.</p>
-        </div>
-        <video controls playsinline preload="metadata">
-            <source src="lifestyle-videos/lifestyle-5.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </article>
+    <div style="display:flex;flex-direction:column;gap:15px;">
 
+        <a href="https://www.youtube-nocookie.com/embed/DN5okNfc6UY"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/DN5okNfc6UY/hqdefault.jpg"
+                 alt="Video 1 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 01</strong><br>
+                <span style="font-size:13px;">Beautiful Moments, Lasting Memories</span>
+            </span>
+        </a>
+
+        <a href="https://www.youtube-nocookie.com/embed/gYoCu576aNE"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/gYoCu576aNE/hqdefault.jpg"
+                 alt="Video 2 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 02</strong><br>
+                <span style="font-size:13px;">Adventures Beyond Expectations</span>
+            </span>
+        </a>
+
+        <a href="https://www.youtube-nocookie.com/embed/sHXtfqH39vo"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/sHXtfqH39vo/hqdefault.jpg"
+                 alt="Video 3 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 03</strong><br>
+                <span style="font-size:13px;">Together We Create Memories</span>
+            </span>
+        </a>
+
+        <a href="https://www.youtube-nocookie.com/embed/afYrEmFnik4"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/afYrEmFnik4/hqdefault.jpg"
+                 alt="Video 4 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 04</strong><br>
+                <span style="font-size:13px;">Life Is Better Together</span>
+            </span>
+        </a>
+
+        <a href="https://www.youtube-nocookie.com/embed/I0VKoiGVISI"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/I0VKoiGVISI/hqdefault.jpg"
+                 alt="Video 5 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 05</strong><br>
+                <span style="font-size:13px;">Experiences That Inspire</span>
+            </span>
+        </a>
+
+        <a href="https://www.youtube-nocookie.com/embed/lvMronYkPuw"
+           target="featuredPlayer"
+           style="display:flex;align-items:center;gap:14px;background:#0d2038;border:1px solid #9b7938;border-radius:10px;padding:10px;text-decoration:none;color:white;">
+            <img src="https://img.youtube.com/vi/lvMronYkPuw/hqdefault.jpg"
+                 alt="Video 6 thumbnail"
+                 style="width:135px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;">
+            <span>
+                <strong style="color:#e5c36c;">VIDEO 06</strong><br>
+                <span style="font-size:13px;">More Moments, More Memories</span>
+            </span>
+        </a>
+
+    </div>
 </main>
 
 <section class="closing">
