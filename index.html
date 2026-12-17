@@ -2543,7 +2543,311 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
 })();
 </script>
 <!-- LEARN HOW POPUP END -->
-</main>
+<!-- MVP CLUB OUR PRODUCTS: FOOD SUPPLEMENTS -->
+<section id="products" class="mvp-products-section">
+  <div class="mvp-products-heading">
+    <span>AGG GROUP OF COMPANIES</span>
+    <h2>OUR PRODUCTS</h2>
+    <p>Explore our Health & Wellness Products</p>
+  </div>
+
+  <div class="mvp-products-category">
+    <h3>FOOD SUPPLEMENTS</h3>
+    <div class="mvp-products-grid">
+
+      <article class="mvp-product-card" onclick="openMvpProduct(0)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG" alt="Burn Slim">
+        </div>
+        <h4>BURN SLIM</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(1)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/C-SUPREME.jpg" alt="C-Supreme">
+        </div>
+        <h4>C-SUPREME</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(2)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/C24-7.PNG" alt="C 24/7 Natura-Ceuticals">
+        </div>
+        <h4>C 24/7 NATURA-CEUTICALS</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(3)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/COMPLETE%20PHYTO%20ENERGIZER.PNG" alt="Complete Phyto-Energizer">
+        </div>
+        <h4>COMPLETE PHYTO-ENERGIZER</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(4)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/D-SUPREME.PNG" alt="D-Supreme">
+        </div>
+        <h4>D-SUPREME</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(5)">
+        <div class="mvp-product-image">
+          <img src="assets/products/health-wellness/food-supplements/RESTORLY.PNG" alt="RestorLy">
+        </div>
+        <h4>RESTORLY</h4>
+        <button type="button">View Details <span>↗</span></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT DETAILS POPUP -->
+<div class="mvp-product-modal" id="mvpProductModal"
+     onclick="if(event.target===this) closeMvpProduct()">
+  <div class="mvp-product-modal-content">
+    <button class="mvp-product-close" onclick="closeMvpProduct()" aria-label="Close">&times;</button>
+    <img id="mvpModalImage" src="" alt="">
+    <div class="mvp-modal-info">
+      <span>AGG GROUP OF COMPANIES</span>
+      <h2 id="mvpModalTitle"></h2>
+      <p id="mvpModalDescription"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+.mvp-products-section {
+  background: #101820;
+  color: #fff;
+  padding: 75px 6%;
+  scroll-margin-top: 90px;
+}
+.mvp-products-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.mvp-products-heading > span,
+.mvp-modal-info > span {
+  color: #d9b45b;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mvp-products-heading h2 {
+  color: #d9b45b;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 12px 0;
+}
+.mvp-products-heading p {
+  color: #d5d5d5;
+}
+.mvp-products-category h3 {
+  color: #d9b45b;
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.mvp-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+.mvp-product-card {
+  background: #192632;
+  border: 1px solid rgba(217,180,91,.3);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.mvp-product-card:hover {
+  transform: translateY(-9px);
+  border-color: #d9b45b;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.mvp-product-image {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.mvp-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .4s ease;
+}
+.mvp-product-card:hover .mvp-product-image img {
+  transform: scale(1.06);
+}
+.mvp-product-card h4 {
+  color: #f3d58a;
+  font-size: 14px;
+  min-height: 36px;
+  margin: 16px 0 10px;
+}
+.mvp-product-card button {
+  background: transparent;
+  border: 1px solid #d9b45b;
+  border-radius: 30px;
+  color: #f3d58a;
+  padding: 9px 17px;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.mvp-product-card button:hover {
+  background: #d9b45b;
+  color: #101820;
+}
+.mvp-product-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,.82);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.mvp-product-modal.active {
+  display: flex;
+  opacity: 1;
+}
+.mvp-product-modal-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  background: #172531;
+  border: 1px solid #d9b45b;
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 750px;
+  animation: mvpProductEnter .35s ease both;
+}
+.mvp-product-modal-content > img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+}
+.mvp-modal-info h2 {
+  color: #f3d58a;
+  margin: 15px 0;
+}
+.mvp-modal-info p {
+  color: #eee;
+  line-height: 1.7;
+}
+.mvp-product-close {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  color: #f3d58a;
+  background: none;
+  border: 0;
+  font-size: 32px;
+  cursor: pointer;
+}
+@keyframes mvpProductEnter {
+  from { opacity: 0; transform: translateY(25px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media(max-width:600px) {
+  .mvp-products-section { padding: 55px 5%; }
+  .mvp-products-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .mvp-product-card { padding: 10px; }
+  .mvp-product-image { height: 145px; }
+  .mvp-product-modal-content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .mvp-product-modal-content > img { max-height: 220px; }
+}
+</style>
+
+<script>
+const mvpFoodProducts = [
+  {
+    name: "BURN SLIM",
+    image: "assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  },
+  {
+    name: "C-SUPREME",
+    image: "assets/products/health-wellness/food-supplements/C-SUPREME.jpg",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  },
+  {
+    name: "C 24/7 NATURA-CEUTICALS",
+    image: "assets/products/health-wellness/food-supplements/C24-7.PNG",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  },
+  {
+    name: "COMPLETE PHYTO-ENERGIZER",
+    image: "assets/products/health-wellness/food-supplements/COMPLETE%20PHYTO%20ENERGIZER.PNG",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  },
+  {
+    name: "D-SUPREME",
+    image: "assets/products/health-wellness/food-supplements/D-SUPREME.PNG",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  },
+  {
+    name: "RESTORLY",
+    image: "assets/products/health-wellness/food-supplements/RESTORLY.PNG",
+    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+  }
+];
+
+function openMvpProduct(index) {
+  const product = mvpFoodProducts[index];
+  if (!product) return;
+
+  document.getElementById("mvpModalImage").src = product.image;
+  document.getElementById("mvpModalImage").alt = product.name;
+  document.getElementById("mvpModalTitle").textContent = product.name;
+  document.getElementById("mvpModalDescription").textContent = product.description;
+
+  const modal = document.getElementById("mvpProductModal");
+  modal.style.display = "flex";
+  requestAnimationFrame(() => modal.classList.add("active"));
+  document.body.style.overflow = "hidden";
+}
+
+function closeMvpProduct() {
+  const modal = document.getElementById("mvpProductModal");
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+  setTimeout(() => {
+    if (!modal.classList.contains("active")) modal.style.display = "none";
+  }, 300);
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeMvpProduct();
+});
+</script></main>
 
 <footer>
   <div class="footer-logo">MVP CLUB</div>
