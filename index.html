@@ -2554,54 +2554,54 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
   <div class="mvp-products-category">
     <h3>FOOD SUPPLEMENTS</h3>
     <div class="mvp-products-grid">
+<article class="mvp-product-card" onclick="openMvpProduct(0)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/C24-7.PNG" alt="C 24/7 Natura-Ceuticals">
+  </div>
+  <h4>C 24/7 NATURA-CEUTICALS</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
 
-      <article class="mvp-product-card" onclick="openMvpProduct(0)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG" alt="Burn Slim">
-        </div>
-        <h4>BURN SLIM</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
+<article class="mvp-product-card" onclick="openMvpProduct(1)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/COMPLETE PHYTO ENERGIZER.PNG" alt="Complete Phyto-Energizer">
+  </div>
+  <h4>COMPLETE PHYTO-ENERGIZER</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
 
-      <article class="mvp-product-card" onclick="openMvpProduct(1)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/C-SUPREME.jpg" alt="C-Supreme">
-        </div>
-        <h4>C-SUPREME</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
+<article class="mvp-product-card" onclick="openMvpProduct(2)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/RESTORLY.PNG" alt="RestorLyf">
+  </div>
+  <h4>RESTORLYF</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
 
-      <article class="mvp-product-card" onclick="openMvpProduct(2)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/C24-7.PNG" alt="C 24/7 Natura-Ceuticals">
-        </div>
-        <h4>C 24/7 NATURA-CEUTICALS</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
+<article class="mvp-product-card" onclick="openMvpProduct(3)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG" alt="Burn Slim">
+  </div>
+  <h4>BURN SLIM</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
 
-      <article class="mvp-product-card" onclick="openMvpProduct(3)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/COMPLETE%20PHYTO%20ENERGIZER.PNG" alt="Complete Phyto-Energizer">
-        </div>
-        <h4>COMPLETE PHYTO-ENERGIZER</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
+<article class="mvp-product-card" onclick="openMvpProduct(4)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/C-SUPREME.jpg" alt="C-Supreme">
+  </div>
+  <h4>C-SUPREME</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
 
-      <article class="mvp-product-card" onclick="openMvpProduct(4)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/D-SUPREME.PNG" alt="D-Supreme">
-        </div>
-        <h4>D-SUPREME</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
-
-      <article class="mvp-product-card" onclick="openMvpProduct(5)">
-        <div class="mvp-product-image">
-          <img src="assets/products/health-wellness/food-supplements/RESTORLY.PNG" alt="RestorLy">
-        </div>
-        <h4>RESTORLY</h4>
-        <button type="button">View Details <span>↗</span></button>
-      </article>
+<article class="mvp-product-card" onclick="openMvpProduct(5)">
+  <div class="mvp-product-image">
+    <img src="assets/products/health-wellness/food-supplements/D-SUPREME.PNG" alt="D-Supreme">
+  </div>
+  <h4>D-SUPREME</h4>
+  <button type="button">View Details <span>↗</span></button>
+</article>
+      
 
     </div>
   </div>
@@ -2789,34 +2789,79 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
 <script>
 const mvpFoodProducts = [
   {
-    name: "BURN SLIM",
-    image: "assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
-  },
-  {
-    name: "C-SUPREME",
-    image: "assets/products/health-wellness/food-supplements/C-SUPREME.jpg",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
-  },
-  {
-    name: "C 24/7 NATURA-CEUTICALS",
+    name: "C 24/7 Natura-Ceuticals",
     image: "assets/products/health-wellness/food-supplements/C24-7.PNG",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+    description: `C 24/7 Natura-Ceuticals is a comprehensive food supplement formulated with a wide range of natural ingredients designed to support health, vitality, and longevity. This unique supplement incorporates over 140 components, including essential vitamins, minerals, amino acids, and botanical extracts known for their beneficial health properties.
+
+Key components of C 24/7 include:
+
+29 Vitamins and Minerals: Provides daily essentials for overall health, including immune support and antioxidant protection.
+14 Superfoods: Includes spirulina, wheatgrass, and chlorella, which deliver nutrients, energy, and detoxifying properties.
+12 Whole Fruit and Vegetable Blends: Provides natural phytonutrients that aid digestion and improve overall wellness.
+12 Mushroom Complexes: Known for immune-boosting properties and antioxidants, which can reduce inflammation.
+Essential Fatty Acids and Digestive Enzymes: These help with nutrient absorption and support cardiovascular health.
+C 24/7 is designed for quick nutrient absorption and includes a variety of health benefits, such as improving skin health, managing cholesterol levels, supporting cardiovascular and immune systems, and even offering anti-aging benefits through its anti-oxidant blend. For best results, users typically take one or two capsules daily, depending on health needs.
+
+C 24/7 is marketed to provide a holistic health boost, suitable for those looking for a natural and comprehensive way to enhance their wellness regimen and support a more active lifestyle. It is a popular choice for those seeking to add preventive health support to their daily routine.`
   },
+
   {
-    name: "COMPLETE PHYTO-ENERGIZER",
-    image: "assets/products/health-wellness/food-supplements/COMPLETE%20PHYTO%20ENERGIZER.PNG",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+    name: "Complete Phyto-Energizer",
+    image: "assets/products/health-wellness/food-supplements/COMPLETE PHYTO ENERGIZER.PNG",
+    description: `Complete Phyto-Energizer is a health supplement designed to support holistic wellness by providing an extensive array of nutrients essential for daily health, energy, and immunity. Its comprehensive formula includes a blend of 16,000 phytonutrients, antioxidants, vitamins, and minerals, along with unique botanicals and plant-based elements for energy and immune defense.
+
+Key Components
+
+• Vitamins and Minerals: Contains 29 essential vitamins, minerals, and trace elements to support cellular functions and overall vitality.
+• Whole Food Blends: Includes a mix of 12 fruit and 12 vegetable juices, offering a broad spectrum of antioxidants and fiber to promote digestion and help maintain a balanced diet.
+• Amino Acids and Fatty Acids: Provides 18 amino acids crucial for muscle health and 10 essential fatty acids, including Omega-3, to support heart and brain functions.
+• Super Green Foods & Spirulina: A potent blend of 14 green foods rich in chlorophyll, which is known for its detoxifying and immune-boosting
+properties.`
   },
+
   {
-    name: "D-SUPREME",
-    image: "assets/products/health-wellness/food-supplements/D-SUPREME.PNG",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
-  },
-  {
-    name: "RESTORLY",
+    name: "RestorLyf",
     image: "assets/products/health-wellness/food-supplements/RESTORLY.PNG",
-    description: "Food supplement product. Please refer to the original product packaging for its official description, ingredients and directions."
+    description: `RestorLy is a longevity-focused dietary supplement designed to support anti-aging, cardiovascular health, and cellular vitality.
+The formulation centers around resveratrol, a compound extracted from Japanese Knotweed, Premium Red Wine Extract, Grape Seed Extract, and Concentrated Red Wine Powder. These ingredients offer potent antioxidant properties that aid in cellular repair, reduce inflammation, and shield cells from free radical damage.
+This blend has shown promise in promoting heart health, combating degenerative diseases, and potentially extending lifespan.
+Some studies suggest that resveratrol activates sirtuin enzymes, which help regulate gene expression related to aging and DNA repair. RestorLyf also supports cognitive function, immune health, and healthy metabolic function, making it a comprehensive supplement for overall well-being.
+For optimal benefits, the recommended dosage is one capsule in the morning and another in the evening with meals. Regular use over 2-3 months is suggested to experience the full effects of the
+supplement's
+longevity-enhancing`
+  },
+
+  {
+    name: "Burn Slim",
+    image: "assets/products/health-wellness/food-supplements/BURN SLIM.PNG",
+    description: `Burn Slim is a dietary supplement designed to aid weight loss naturally by targeting fat metabolism. Its primary components are Garcinia Cambogia Extract, Green Tea Extract, Conjugated Linoleic Acid (CLA), L-Carnitine, and White Kidney Bean Extract, which are formulated to help reduce body fat, boost energy, and control appetite effectively.
+The supplement is intended for individuals aiming to lose weight while maintaining an active lifestyle. It is recommended to be taken with meals to maximize its effect on fat absorption and digestion. Each component plays a specific role: Garcinia Cambogia may help suppress appetite, Green Tea Extract has metabolism-boosting properties, CLA promotes lean muscle, L-Carnitine assists in energy production, and White Kidney Bean Extract is known to inhibit carbohydrate absorption, which can reduce calorie intake.
+Overall, Burn Slim's targeted blend offers an accessible option for those looking to complement weight loss efforts with a natural subolement. However. it's important`
+  },
+
+  {
+    name: "C-Supreme",
+    image: "assets/products/health-wellness/food-supplements/C-SUPREME.jpg",
+    description: `C-Supreme is an advanced Vitamin C supplement with a unique formulation designed to enhance absorption and efficacy in supporting immunity and overall health. Unlike traditional Vitamin C products, C-Supreme uses PureWay-C, a lipid-based, fast-absorbing form of Vitamin C. This innovative delivery system allows C-Supreme to deliver antioxidants and immune-boosting properties more effectively than standard ascorbic acid.
+
+Key Components and Benefits
+
+PureWay-C: This lipid-metabolite form of Vitamin C is known for its high bioavailability, helping the body absorb it faster and retain it longer.
+Antioxidant Defense: C-Supreme supports cell health by reducing oxidative stress, which is beneficial for heart health and skin vitality.
+Immune System Support: Regular intake strengthens the body’s natural defenses, protecting against colds, flu, and infections.
+The supplement is taken as part of a daily regimen for those looking to boost immunity, improve skin health, and increase antioxidant intake. It is ideal for individuals leading active lifestyles or those needing additional immune support.
+
+With its high potency and PureWay-C technology, C-Supreme offers an advanced solution for individuals seeking an effective, natural way to enhance their health and resilience`
+  },
+
+  {
+    name: "D-Supreme",
+    image: "assets/products/health-wellness/food-supplements/D-SUPREME.PNG",
+    description: `D-Supreme by AGG is a vitamin D supplement designed to support immune health, bone density, and overall wellness. This supplement contains high-quality vitamin D3, also known as
+cholecalciferol, which plays a crucial role in calcium absorption and supports strong bones and teeth. D-Supreme may also aid in immune function, making it a valuable addition to a balanced health regimen, particularly for those with limited sun exposure or increased vitamin
+D
+requirements.
+For best results, it is recommended to take D-Supreme daily as directed to help maintain optimal vitamin D levels, which are essential for skeletal health, muscle function, and immune resilience.`
   }
 ];
 
