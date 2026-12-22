@@ -2543,148 +2543,381 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
 })();
 </script>
 <!-- LEARN HOW POPUP END -->
-<!-- MVP CLUB OUR PRODUCTS: FOOD SUPPLEMENTS -->
+<style>
+.mvp-products-section {
+  background: #080f1d;
+  color: #fff;
+  padding: 45px 18px;
+  min-height: 400px;
+}
+.mvp-products-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.mvp-products-heading span {
+  color: #d7b45c;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+.mvp-products-heading h2 {
+  color: #e3c36d;
+  font-size: 30px;
+  margin: 10px 0;
+}
+.mvp-products-heading p {
+  color: #c5cbd4;
+  font-size: 14px;
+}
+.mvp-view { display: none; }
+.mvp-view.active { display: block; animation: mvpFade .3s ease; }
+@keyframes mvpFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mvp-navigation-grid,
+.mvp-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1050px;
+  margin: 22px auto;
+}
+.mvp-nav-card {
+  background: linear-gradient(145deg,#1c3048,#101b2b);
+  border: 1px solid #b99a50;
+  border-radius: 14px;
+  padding: 24px 14px;
+  min-height: 145px;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.mvp-nav-card:hover {
+  transform: translateY(-4px);
+  border-color: #f3d98d;
+  box-shadow: 0 8px 22px #0008;
+}
+.mvp-nav-icon {
+  color: #e4c46d;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+.mvp-nav-card h3 {
+  color: #e5c775;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 5px 0 10px;
+}
+.mvp-nav-card span {
+  font-size: 11px;
+  color: #d5d9e0;
+}
+.mvp-back {
+  background: transparent;
+  color: #e5c775;
+  border: 1px solid #b99a50;
+  border-radius: 25px;
+  padding: 9px 18px;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+.mvp-view-title {
+  text-align: center;
+  color: #e5c775;
+  font-size: 23px;
+  margin: 10px 0 24px;
+}
+.mvp-products-category h3 {
+  color: #e5c775;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 25px 0;
+}
+.mvp-product-card {
+  background: #14243a;
+  border: 1px solid #34465d;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.mvp-product-card:hover {
+  border-color: #d9b95e;
+  transform: translateY(-3px);
+}
+.mvp-product-image {
+  height: 145px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.mvp-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mvp-product-card h4 {
+  color: #f0d58c;
+  font-size: 12px;
+  min-height: 35px;
+  line-height: 1.4;
+}
+.mvp-product-card button {
+  background: #d0ae59;
+  color: #101827;
+  border: 0;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.mvp-empty {
+  text-align: center;
+  border: 1px dashed #b99a50;
+  border-radius: 14px;
+  padding: 35px 15px;
+  color: #d8dce4;
+  max-width: 650px;
+  margin: 25px auto;
+}
+.mvp-empty strong {
+  display: block;
+  color: #e5c775;
+  margin-bottom: 10px;
+}
+@media(min-width:700px) {
+  .mvp-navigation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mvp-products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(min-width:1000px) {
+  .mvp-products-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media(max-width:380px) {
+  .mvp-products-grid,.mvp-navigation-grid { gap: 9px; }
+  .mvp-product-image { height: 115px; }
+  .mvp-nav-card { padding: 18px 8px; }
+}
+</style>
+
 <section id="products" class="mvp-products-section">
-  <div class="mvp-products-heading">
-    <span>AGG GROUP OF COMPANIES</span>
-    <h2>OUR PRODUCTS</h2>
-    <p>Explore our Health & Wellness Products</p>
+
+  <!-- MAIN PAGE: TWO CATEGORIES ONLY -->
+  <div id="mvp-main-view" class="mvp-view active">
+    <div class="mvp-products-heading">
+      <span>AGG GROUP OF COMPANIES</span>
+      <h2>OUR PRODUCTS</h2>
+      <p>Discover our products and explore new opportunities.</p>
+    </div>
+
+    <div class="mvp-navigation-grid">
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-health-view')">
+        <div class="mvp-nav-icon">✦</div>
+        <h3>HEALTH & WELLNESS PRODUCTS</h3>
+        <span>Explore Products →</span>
+      </div>
+
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-ovi-view')">
+        <div class="mvp-nav-icon">◇</div>
+        <h3>OVI PRODUCTS</h3>
+        <span>Explore Products →</span>
+      </div>
+    </div>
   </div>
 
-  <div class="mvp-products-category">
-    <h3>FOOD SUPPLEMENTS</h3>
+  <!-- HEALTH & WELLNESS: FOUR CATEGORIES -->
+  <div id="mvp-health-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-main-view')">← Back to Our Products</button>
+    <h2 class="mvp-view-title">HEALTH & WELLNESS PRODUCTS</h2>
+
+    <div class="mvp-navigation-grid">
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-food-view')">
+        <div class="mvp-nav-icon">✦</div>
+        <h3>FOOD SUPPLEMENTS</h3>
+        <span>Explore Products →</span>
+      </div>
+
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-beverages-view')">
+        <div class="mvp-nav-icon">☕</div>
+        <h3>BEVERAGES</h3>
+        <span>Explore Products →</span>
+      </div>
+
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-natura-view')">
+        <div class="mvp-nav-icon">✧</div>
+        <h3>NATURACENTIALS</h3>
+        <span>Explore Products →</span>
+      </div>
+
+      <div class="mvp-nav-card" onclick="mvpShowView('mvp-others-view')">
+        <div class="mvp-nav-icon">◇</div>
+        <h3>OTHERS</h3>
+        <span>Explore Products →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD SUPPLEMENTS -->
+  <div id="mvp-food-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-health-view')">← Back to Categories</button>
+    <h2 class="mvp-view-title">FOOD SUPPLEMENTS</h2>
     <div class="mvp-products-grid">
-<article class="mvp-product-card" onclick="openMvpProduct(0)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/C24:7.PNG" alt="C 24/7 Natura-Ceuticals">
-  </div>
-  <h4>C 24/7 NATURA-CEUTICALS</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
 
-<article class="mvp-product-card" onclick="openMvpProduct(1)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/COMPLETE PHYTO ENERGIZER.PNG" alt="Complete Phyto-Energizer">
-  </div>
-  <h4>COMPLETE PHYTO-ENERGIZER</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
+      <article class="mvp-product-card" onclick="openMvpProduct(0)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/C24:7.PNG" alt="C 24/7 Natura-Ceuticals"></div>
+        <h4>C 24/7 NATURA-CEUTICALS</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-<article class="mvp-product-card" onclick="openMvpProduct(2)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/RESTORLYF.PNG" alt="RestorLyf">
-  </div>
-  <h4>RESTORLYF</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
+      <article class="mvp-product-card" onclick="openMvpProduct(1)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/COMPLETE PHYTO ENERGIZER.PNG" alt="Complete Phyto-Energizer"></div>
+        <h4>COMPLETE PHYTO-ENERGIZER</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-<article class="mvp-product-card" onclick="openMvpProduct(3)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG" alt="Burn Slim">
-  </div>
-  <h4>BURN SLIM</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
+      <article class="mvp-product-card" onclick="openMvpProduct(2)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/RESTORLYF.PNG" alt="RestorLyf"></div>
+        <h4>RESTORLYF</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-<article class="mvp-product-card" onclick="openMvpProduct(4)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/C-SUPREME.jpg" alt="C-Supreme">
-  </div>
-  <h4>C-SUPREME</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
+      <article class="mvp-product-card" onclick="openMvpProduct(3)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/BURN%20SLIM.PNG" alt="Burn Slim"></div>
+        <h4>BURN SLIM</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-<article class="mvp-product-card" onclick="openMvpProduct(5)">
-  <div class="mvp-product-image">
-    <img src="assets/products/health-wellness/food-supplements/D-SUPREME.PNG" alt="D-Supreme">
-  </div>
-  <h4>D-SUPREME</h4>
-  <button type="button">View Details <span>↗</span></button>
-</article>
-      
+      <article class="mvp-product-card" onclick="openMvpProduct(4)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/C-SUPREME.jpg" alt="C-Supreme"></div>
+        <h4>C-SUPREME</h4>
+        <button type="button">View Details ↗</button>
+      </article>
+
+      <article class="mvp-product-card" onclick="openMvpProduct(5)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/food-supplements/D-SUPREME.PNG" alt="D-Supreme"></div>
+        <h4>D-SUPREME</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
     </div>
   </div>
-  <!-- MVP CLUB PRODUCTS: BEVERAGES -->
-<div class="mvp-products-category">
-    <h3>BEVERAGES</h3>
+
+  <!-- BEVERAGES -->
+  <div id="mvp-beverages-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-health-view')">← Back to Categories</button>
+    <h2 class="mvp-view-title">BEVERAGES</h2>
     <div class="mvp-products-grid">
 
-        <article class="mvp-product-card" onclick="openMvpProduct(6)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/LIVEN COFFEE ORIGINAL.jpg" alt="Liven Alkaline Coffee Original">
-            </div>
-            <h4>LIVEN ALKALINE COFFEE - ORIGINAL</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(6)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/LIVEN COFFEE ORIGINAL.jpg" alt="Liven Alkaline Coffee Original"></div>
+        <h4>LIVEN ALKALINE COFFEE - ORIGINAL</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(7)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/LIVEN COFFEE CAPPUCCINO.jpg" alt="Liven Cappuccino">
-            </div>
-            <h4>LIVEN ALKALINE COFFEE - CAPPUCCINO</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(7)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/LIVEN COFFEE CAPPUCCINO.jpg" alt="Liven Cappuccino"></div>
+        <h4>LIVEN ALKALINE COFFEE - CAPPUCCINO</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(8)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/LIVEN COFFEE LATTE.jpg" alt="Liven Latte">
-            </div>
-            <h4>LIVEN ALKALINE COFFEE - LATTE</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(😎">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/LIVEN COFFEE LATTE.jpg" alt="Liven Latte"></div>
+        <h4>LIVEN ALKALINE COFFEE - LATTE</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(9)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/LIVEN COFFEE SUFAR FREE.jpg" alt="Liven Sugar Free">
-            </div>
-            <h4>LIVEN ALKALINE COFFEE - SUGAR-FREE</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(9)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/LIVEN COFFEE SUFAR FREE.jpg" alt="Liven Sugar Free"></div>
+        <h4>LIVEN ALKALINE COFFEE - SUGAR-FREE</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(10)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/MYCHOCO.PNG" alt="MyChoco">
-            </div>
-            <h4>MYCHOCO PREMIUM CHOCOLATE DRINK</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(10)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/MYCHOCO.PNG" alt="MyChoco"></div>
+        <h4>MYCHOCO PREMIUM CHOCOLATE DRINK</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(11)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/VIDA JUICE.PNG" alt="Vida Drink Mix">
-            </div>
-            <h4>VIDA DRINK MIX</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(11)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/VIDA JUICE.PNG" alt="Vida Drink Mix"></div>
+        <h4>VIDA DRINK MIX</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(12)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/LIVEN COFFEE BURN.PNG" alt="Liven Burn Coffee">
-            </div>
-            <h4>LIVEN BURN COFFEE</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(12)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/LIVEN COFFEE BURN.PNG" alt="Liven Burn Coffee"></div>
+        <h4>LIVEN BURN COFFEE</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(13)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/BARLEYGLOW.PNG" alt="Barley Glow">
-            </div>
-            <h4>BARLEY GLOW</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(13)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/BARLEYGLOW.PNG" alt="Barley Glow"></div>
+        <h4>BARLEY GLOW</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
-        <article class="mvp-product-card" onclick="openMvpProduct(14)">
-            <div class="mvp-product-image">
-                <img src="assets/products/health-wellness/beverages/KEOPI GLOW.PNG" alt="Keopi Glow">
-            </div>
-            <h4>KEOPI GLOW</h4>
-            <button type="button">View Details <span>›</span></button>
-        </article>
+      <article class="mvp-product-card" onclick="openMvpProduct(14)">
+        <div class="mvp-product-image"><img src="assets/products/health-wellness/beverages/KEOPI GLOW.PNG" alt="Keopi Glow"></div>
+        <h4>KEOPI GLOW</h4>
+        <button type="button">View Details ↗</button>
+      </article>
 
     </div>
-</div>
+  </div>
+
+  <!-- NATURACENTIALS: READY FOR PRODUCTS -->
+  <div id="mvp-natura-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-health-view')">← Back to Categories</button>
+    <h2 class="mvp-view-title">NATURACENTIALS</h2>
+    <div class="mvp-empty">
+      <strong>NATURACENTIALS COLLECTION</strong>
+      Product collection will be added here.
+    </div>
+  </div>
+
+  <!-- OTHERS: READY FOR PRODUCTS -->
+  <div id="mvp-others-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-health-view')">← Back to Categories</button>
+    <h2 class="mvp-view-title">OTHERS</h2>
+    <div class="mvp-empty">
+      <strong>OTHER PRODUCTS</strong>
+      Product collection will be added here.
+    </div>
+  </div>
+
+  <!-- OVI: SEPARATE PAGE, CONTENT LATER -->
+  <div id="mvp-ovi-view" class="mvp-view">
+    <button class="mvp-back" onclick="mvpShowView('mvp-main-view')">← Back to Our Products</button>
+    <h2 class="mvp-view-title">OVI PRODUCTS</h2>
+    <div class="mvp-empty">
+      <strong>OVI PRODUCT COLLECTION</strong>
+      OVI products will be added here later.
+    </div>
+  </div>
+
 </section>
+
+<script>
+function mvpShowView(viewId) {
+  const section = document.getElementById('products');
+  if (!section) return;
+
+  section.querySelectorAll('.mvp-view').forEach(function(view) {
+    view.classList.remove('active');
+  });
+
+  const target = document.getElementById(viewId);
+  if (target) {
+    target.classList.add('active');
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+</script>
 
 <!-- PRODUCT DETAILS POPUP -->
 <div class="mvp-product-modal" id="mvpProductModal"
