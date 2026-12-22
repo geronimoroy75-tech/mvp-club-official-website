@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Products | MVP Club</title>
+
+<style>
+{
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(217,180,91,.25);
+}
+
+.logo {
+  color: #d9b45b;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: #d9b45b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 22px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.heading h1 {
+  color: #d9b45b;
+  font-size: clamp(27px, 5vw, 42px);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.heading p {
+  color: #c6c6c6;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #192632;
+  border: 1px solid rgba(217,180,91,.4);
+  border-radius: 15px;
+  padding: 35px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #d9b45b;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+
+.card .symbol {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  color: #d9b45b;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c5cbd0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card button, .back {
+  margin-top: 22px;
+  padding: 11px 22px;
+  border: 1px solid #d9b45b;
+  border-radius: 25px;
+  color: #d9b45b;
+  background: transparent;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card button:hover, .back:hover {
+  background: #d9b45b;
+  color: #101820;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.subheading {
+  text-align: center;
+  color: #d9b45b;
+  font-size: 25px;
+  margin: 25px 0 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9da6ad;
+  border-top: 1px solid rgba(217,180,91,.2);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  main { padding: 45px 16px; }
+  .grid { grid-template-columns: 1fr; gap: 15px; }
+  .card { padding: 27px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MVP CLUB</div>
+  <a href="index.html">← BACK TO HOME</a>
+</header>
+
+<main>
+
+  <section id="mainPanel" class="panel active">
+    <div class="heading">
+      <h1>OUR PRODUCTS</h1>
+      <p>Explore our products and discover more possibilities.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card" onclick="showPanel('healthPanel')">
+        <div class="symbol">✦</div>
+        <h2>HEALTH & WELLNESS PRODUCTS</h2>
+        <p>Explore our health, wellness, beverages and personal care collection.</p>
+        <button>EXPLORE PRODUCTS →</button>
+      </div>
+
+      <div class="card" onclick="showPanel('oviPanel')">
+        <div class="symbol">◆</div>
+        <h2>OVI PRODUCTS</h2>
+        <p>Explore the OVI product collection.</p>
+        <button>EXPLORE PRODUCTS →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="healthPanel" class="panel">
+    <button class="back" onclick="showPanel('mainPanel')">← BACK TO CATEGORIES</button>
+
+    <h2 class="subheading">HEALTH & WELLNESS PRODUCTS</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="symbol">✦</div>
+        <h2>FOOD SUPPLEMENTS</h2>
+        <p>Discover our food supplement collection.</p>
+        <button onclick="openCategory('food-supplements')">EXPLORE →</button>
+      </div>
+
+      <div class="card">
+        <div class="symbol">☕</div>
+        <h2>BEVERAGES</h2>
+        <p>Discover our beverage collection.</p>
+        <button onclick="openCategory('beverages')">EXPLORE →</button>
+      </div>
+
+      <div class="card">
+        <div class="symbol">❋</div>
+        <h2>NATURACENTIALS</h2>
+        <p>Discover our skincare and personal care collection.</p>
+        <button onclick="openCategory('naturacentials')">EXPLORE →</button>
+      </div>
+
+      <div class="card">
+        <div class="symbol">◆</div>
+        <h2>OTHERS</h2>
+        <p>Discover our other product collections.</p>
+        <button onclick="openCategory('others')">EXPLORE →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="oviPanel" class="panel">
+    <button class="back" onclick="showPanel('mainPanel')">← BACK TO CATEGORIES</button>
+    <h2 class="subheading">OVI PRODUCTS</h2>
+    <p style="text-align:center;color:#c5cbd0;line-height:1.7">
+      OVI product catalog will be added using the approved product names,
+      descriptions and original images.
+    </p>
+  </section>
+
+  <section id="categoryPanel" class="panel">
+    <button class="back" onclick="showPanel('healthPanel')">← BACK TO HEALTH & WELLNESS</button>
+    <h2 class="subheading" id="categoryTitle"></h2>
+    <p style="text-align:center;color:#c5cbd0">
+      Product catalog will be connected here using the existing product information and original images.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  MVP CLUB · LEARN. LAUNCH. BUILD. LEAD. TRANSFORM LIVES.
+</footer>
+
+<script>
+function showPanel(panelId) {
+  document.querySelectorAll('.panel').forEach(function(panel) {
+    panel.classList.remove('active');
+  });
+
+  document.getElementById(panelId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCategory(category) {
+  const titles = {
+    'food-supplements': 'FOOD SUPPLEMENTS',
+    'beverages': 'BEVERAGES',
+    'naturacentials': 'NATURACENTIALS',
+    'others': 'OTHERS'
+  };
+
+  document.getElementById('categoryTitle').textContent = titles[category];
+  showPanel('categoryPanel');
+}
+</script>
+
+</body>
+</html>
