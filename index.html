@@ -1191,6 +1191,76 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
 })();
 </script>
 <!-- ABOUT US POPUP END -->
+  <!-- SUCCESS STORIES POPUP START -->
+<div id="successStoriesPopup" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100000;
+  background:rgba(0,0,0,0.85);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+">
+  <div style="
+    position:relative;
+    width:100%;
+    max-width:1100px;
+    height:90vh;
+    background:#101820;
+    border:1px solid #D9B458;
+    border-radius:12px;
+    overflow:hidden;
+  ">
+    <button id="closeSuccessStories"
+      style="position:absolute;right:12px;top:8px;
+      z-index:5;background:#D9B458;color:#101820;
+      border:0;border-radius:50%;width:38px;height:38px;
+      font-size:24px;cursor:pointer;">
+      &times;
+    </button>
+
+    <iframe src="success-stories.html"
+      title="MVP Club Success Stories"
+      style="width:100%;height:100%;border:0;">
+    </iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+  const popup = document.getElementById('successStoriesPopup');
+  const closeBtn = document.getElementById('closeSuccessStories');
+  const link = document.querySelector(
+    '#communitySubmenu a[href="success-stories.html"]'
+  );
+
+  if (!popup || !closeBtn || !link) return;
+
+  function openPopup(event) {
+    event.preventDefault();
+    popup.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    popup.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  link.addEventListener('click', openPopup);
+  closeBtn.addEventListener('click', closePopup);
+
+  popup.addEventListener('click', function(event) {
+    if (event.target === popup) closePopup();
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') closePopup();
+  });
+})();
+</script>
+<!-- SUCCESS STORIES POPUP END -->
 <!-- WHO WE ARE SECTION END -->
 <!-- WHAT WE DO SECTION START -->
 <section id="what-we-do" class="wd-section">
