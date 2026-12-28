@@ -962,12 +962,12 @@ footer p {
   <nav>
   <a href="#home">HOME</a>
 
-  <div class="nav-dropdown">
+  <div class="nav-dropdown" id="aboutDropdown">
     <button class="nav-dropdown-toggle" onclick="toggleAboutMenu()">
       ABOUT US <span>▾</span>
     </button>
 
-    <div class="nav-dropdown-menu" id="aboutDropdown">
+    <div class="nav-dropdown-menu" id="aboutDropdownMenu">
 
       <a href="#who-we-are">WHO WE ARE</a>
       <a href="#what-we-do">WHAT WE DO</a>
@@ -3499,8 +3499,8 @@ function toggleMenu() {
   nav.classList.toggle("open");
 }
   function toggleAboutMenu() {
-  const dropdown = document.getElementById("aboutDropdown");
-  dropdown.parentElement.classList.toggle("open");
+    const dropdown = document.getElementById("aboutDropdownMenu");
+    dropdown.parentElement.classList.toggle("open");
 }
   function toggleNavSubmenu(id, button) {
   const submenu = document.getElementById(id);
