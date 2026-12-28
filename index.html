@@ -3054,7 +3054,10 @@ CREATE YOUR <span style="color:#D9B45B;">LEGACY</span>
 </section>
 
 <script>
-function mvpShowView(viewId) {
+function mvpShowView(viewId, addToHistory = true) {
+  if (!history.state) {
+  history.replaceState({ mvpView: 'mvp-main-view' }, '', location.pathname);
+}
   const section = document.getElementById('products');
   if (!section) return;
 
@@ -3063,11 +3066,24 @@ function mvpShowView(viewId) {
   });
 
   const target = document.getElementById(viewId);
-  if (target) {
-    target.classList.add('active');
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!target) return;
+
+  target.classList.add('active');
+
+  if (addToHistory) {
+    history.pushState({ mvpView: viewId }, '', '#' + viewId);
   }
+
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+window.addEventListener('popstate', function(event) {
+  const viewId = event.state && event.state.mvpView
+    ? event.state.mvpView
+    : 'mvp-main-view';
+
+  mvpShowView(viewId, false);
+});
 </script>
 
 <!-- PRODUCT DETAILS POPUP -->
