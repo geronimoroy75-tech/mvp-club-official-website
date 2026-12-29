@@ -266,6 +266,266 @@ function openCategory(category) {
   document.getElementById('categoryTitle').textContent = titles[category];
   showPanel('categoryPanel');
 }
+ const mvpFoodProducts = [
+  {
+    category: "food-supplements",
+    name: "C 24/7 Natura-Ceuticals",
+    image: "assets/products/health-wellness/food-supplements/C24:7.PNG",
+    description: `C 24/7 Natura-Ceuticals is a comprehensive food supplement formulated with a wide range of natural ingredients designed to support health, vitality, and longevity. This unique supplement incorporates over 140 components, including essential vitamins, minerals, amino acids, and botanical extracts known for their beneficial health properties.
+
+Key components of C 24/7 include:
+
+29 Vitamins and Minerals: Provides daily essentials for overall health, immune support and antioxidant protection.
+14 Superfoods: Includes spirulina, wheatgrass, and chlorella.
+12 Whole Fruit and Vegetable Blends: Provides natural phytonutrients.
+12 Mushroom Complexes: Known for immune-supporting properties and antioxidants.
+Essential Fatty Acids and Digestive Enzymes: Help with nutrient absorption and support cardiovascular health.
+
+C 24/7 is designed for quick nutrient absorption and includes a variety of health benefits, such as supporting skin health, cardiovascular and immune systems, and overall wellness.`
+  },
+  {
+    category: "food-supplements",
+    name: "Complete Phyto-Energizer",
+    image: "assets/products/health-wellness/food-supplements/COMPLETE PHYTO ENERGIZER.PNG",
+    description: `Complete Phyto-Energizer is a health supplement designed to support holistic wellness by providing an extensive array of nutrients essential for daily health, energy, and immunity. Its comprehensive formula includes a blend of 16,000 phytonutrients, antioxidants, vitamins, and minerals.
+
+Key Components
+
+• Vitamins and Minerals: Contains 29 essential vitamins, minerals, and trace elements.
+• Whole Food Blends: Includes a mix of 12 fruit and 12 vegetable juices.
+• Amino Acids and Fatty Acids: Provides 18 amino acids and 10 essential fatty acids, including Omega-3.
+• Super Green Foods & Spirulina: A blend of 14 green foods rich in chlorophyll.`
+  },
+  {
+    category: "food-supplements",
+    name: "RestorLyf",
+    image: "assets/products/health-wellness/food-supplements/RESTORLYF.PNG",
+    description: `RestorLy is a longevity-focused dietary supplement designed to support anti-aging, cardiovascular health, and cellular vitality.
+
+The formulation centers around resveratrol, a compound extracted from Japanese Knotweed, Premium Red Wine Extract, Grape Seed Extract, and Concentrated Red Wine Powder. These ingredients offer antioxidant properties that aid in cellular protection.
+
+RestorLyf also supports cognitive function, immune health, and healthy metabolic function.`
+  },
+  {
+    category: "food-supplements",
+    name: "Burn Slim",
+    image: "assets/products/health-wellness/food-supplements/BURN SLIM.PNG",
+    description: `Burn Slim is a dietary supplement designed to aid weight loss naturally by targeting fat metabolism. Its primary components are Garcinia Cambogia Extract, Green Tea Extract, Conjugated Linoleic Acid (CLA), L-Carnitine, and White Kidney Bean Extract.
+
+The supplement is intended for individuals aiming to lose weight while maintaining an active lifestyle. Each component plays a specific role: Garcinia Cambogia may help suppress appetite, Green Tea Extract has metabolism-related properties, CLA promotes lean muscle, and L-Carnitine assists in energy production.`
+  },
+  {
+    category: "food-supplements",
+    name: "C-Supreme",
+    image: "assets/products/health-wellness/food-supplements/C-SUPREME.jpg",
+    description: `C-Supreme is an advanced Vitamin C supplement with a unique formulation designed to support immunity and overall health. C-Supreme uses PureWay-C, a lipid-based form of Vitamin C.
+
+Key Components and Benefits
+
+PureWay-C: A lipid-metabolite form of Vitamin C.
+Antioxidant Defense: Supports cell health.
+Immune System Support: Supports the body's natural defenses.
+
+The supplement is taken as part of a daily regimen for those looking to increase antioxidant intake.`
+  },
+  {
+    category: "food-supplements",
+    name: "D-Supreme",
+    image: "assets/products/health-wellness/food-supplements/D-SUPREME.PNG",
+    description: `D-Supreme by AGG is a vitamin D supplement designed to support immune health, bone density, and overall wellness. This supplement contains vitamin D3, also known as cholecalciferol, which plays a role in calcium absorption and supports strong bones and teeth.
+
+For best results, it is recommended to take D-Supreme daily as directed.`
+  },
+  {
+    category: "beverages",
+    name: "Liven Alkaline Coffee - Original",
+    image: "assets/products/health-wellness/beverages/LIVEN COFFEE ORIGINAL.jpg",
+    description: `Liven Alkaline Coffee - Original is a health-focused, premium instant coffee that blends high-quality Arabica beans with the proprietary Complete Phyto-Energizer, a supplement containing over 16,000 phytonutrients.
+
+Arabica beans are specifically chosen for their delicate flavor, lower caffeine content, and antioxidant profile.
+
+With its combination of flavor and wellness, Liven Original Coffee caters to both coffee lovers and health-conscious individuals.`
+  },
+  {
+    category: "beverages",
+    name: "Liven Alkaline Coffee - Cappuccino",
+    image: "assets/products/health-wellness/beverages/LIVEN COFFEE CAPPUCCINO.jpg",
+    description: `Liven Alkaline Coffee - Cappuccino offers a nutritious and flavorful blend with a smooth cappuccino taste. It includes ingredients such as green tea extract and L-Carnitine.
+
+With its combination of flavor and wellness, Liven Cappuccino Coffee caters to both coffee lovers and health-conscious individuals.`
+  },
+  {
+    category: "beverages",
+    name: "Liven Alkaline Coffee - Latte",
+    image: "assets/products/health-wellness/beverages/LIVEN COFFEE LATTE.jpg",
+    description: `Liven Alkaline Coffee - Latte is a uniquely formulated coffee blend that offers a health-focused twist on your daily coffee experience. This instant latte uses premium Arabica coffee beans, enriched with alkaline properties and a blend of plant-based nutrients.
+
+With its combination of flavor and wellness, Liven Latte Coffee caters to both coffee lovers and health-conscious individuals.`
+  },
+  {
+    category: "beverages",
+    name: "Liven Alkaline Coffee - Sugar Free",
+    image: "assets/products/health-wellness/beverages/LIVEN COFFEE SUFAR FREE.jpg",
+    description: `Liven Alkaline Coffee - Sugar-free is a specially formulated beverage designed for health-conscious coffee lovers who want a delicious drink without added sugars. This coffee blend uses Coffee Arabica beans.
+
+It includes alkaline minerals such as calcium, magnesium, and potassium, and Complete Phyto-Energizer, a blend of phytonutrients sourced from vegetables, fruits, and herbs.
+
+With its combination of flavor and wellness, Liven Sugar-free Coffee caters to both coffee lovers and health-conscious individuals.`
+  },
+  {
+    category: "beverages",
+    name: "MyChoco Premium Chocolate Drink",
+    image: "assets/products/health-wellness/beverages/MYCHOCO.PNG",
+    description: `MyChoco Premium Chocolate Drink combines the rich taste of premium chocolate with additional ingredients such as DHA (Docosahexaenoic Acid) and Complete Phyto-Energizer, a blend of over 16,000 phytonutrients from various plants.
+
+MyChoco is a convenient and tasty option for individuals looking to enjoy chocolate with added nutrients.`
+  },
+  {
+    category: "beverages",
+    name: "Vida Drink Mix",
+    image: "assets/products/health-wellness/beverages/VIDA JUICE.PNG",
+    description: `Vida Drink Mix is a cardio-ceutical beverage developed by Alliance in Motion Global.
+
+• resVida® (Trans-Resveratrol): A form of resveratrol known for its antioxidant properties.
+• Lycopene: An antioxidant carotenoid found in tomatoes and other red fruits.
+
+Incorporating Vida Drink Mix into your daily routine can be a convenient way to support overall well-being.`
+  },
+  {
+    category: "beverages",
+    name: "Liven Burn Coffee",
+    image: "assets/products/health-wellness/beverages/LIVEN COFFEE BURN.PNG",
+    description: `Liven Burn Coffee — your daily cup that does more than just wake you up.
+
+This coffee is formulated with Arabica coffee, Green Tea Extract, L-Carnitine, and Garcinia Cambogia.
+
+Benefits:
+Helps boost metabolism
+Supports energy and focus
+Made with plant-based ingredients
+
+A simple cup, daily.`
+  },
+  {
+    category: "beverages",
+    name: "BARLEY GLOW",
+    image: "assets/products/health-wellness/beverages/BARLEYGLOW.PNG",
+    description: `BARLEY GLOW is a health and beauty supplement drink designed to promote glowing skin, support joint health, and boost immunity.
+
+Its key ingredients are ORGANIC GREEN BARLEY powder and bio-fermented collagen peptide.
+
+SKIN HEALTH:
+The collagen peptide helps support skin elasticity and hydration.
+
+ANTIOXIDANT PROTECTION:
+Organic green barley powder is rich in antioxidants.
+
+JOINT AND BONE HEALTH:
+Collagen supports joint comfort, mobility, and bone strength.
+
+IMMUNE SYSTEM SUPPORT:
+Organic green barley provides vitamins, minerals, and antioxidants.
+
+DIGESTIVE HEALTH:
+The fiber content of barley grass supports digestion.
+
+OVERALL ENERGY AND VITALITY:
+Its combination of nutrients provides support for everyday wellness.`
+  },
+  {
+    category: "beverages",
+    name: "KEOPI GLOW",
+    image: "assets/products/health-wellness/beverages/KEOPI GLOW.PNG",
+    description: `Glow From Within with KEOPI GLOW™
+
+Did you know that collagen is the most abundant protein in the body? It plays an important role in supporting healthy-looking skin, joints, bones, hair, and nails.
+
+Potential Benefits of Collagen:
+Supports healthy-looking skin and skin elasticity
+Helps support healthy hair and stronger nails
+Supports bone health and connective tissues
+Helps maintain joint comfort and mobility
+Supports active lifestyles and muscle recovery
+Promotes overall wellness as part of a balanced diet
+
+Enjoy KEOPI GLOW™ Premium Micro Ground Collagen Coffee with 30,000mg of collagen per pack, formulated in Korea and sweetened with Stevia.`
+  }
+];
+
+function showPanel(panelId) {
+  document.querySelectorAll('.panel').forEach(function(panel) {
+    panel.classList.remove('active');
+  });
+
+  document.getElementById(panelId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCategory(category) {
+  const titles = {
+    'food-supplements': 'FOOD SUPPLEMENTS',
+    'beverages': 'BEVERAGES',
+    'naturacentials': 'NATURACENTIALS',
+    'others': 'OTHERS'
+  };
+
+  document.getElementById('categoryTitle').textContent =
+    titles[category] || '';
+
+  const productGrid = document.getElementById('productGrid');
+  productGrid.innerHTML = '';
+
+  const products = mvpFoodProducts.filter(function(product) {
+    return product.category === category;
+  });
+
+  if (products.length > 0) {
+    products.forEach(function(product) {
+      const card = document.createElement('article');
+      card.style.cssText =
+        'background:#192632;border:1px solid rgba(217,180,91,.4);border-radius:15px;padding:18px;text-align:center;';
+
+      const image = document.createElement('img');
+      image.src = product.image;
+      image.alt = product.name;
+      image.loading = 'lazy';
+      image.style.cssText =
+        'width:100%;height:190px;object-fit:contain;margin-bottom:15px;';
+
+      image.onerror = function() {
+        this.style.display = 'none';
+      };
+
+      const name = document.createElement('h2');
+      name.textContent = product.name;
+      name.style.cssText =
+        'color:#d9b45b;font-size:17px;margin-bottom:12px;';
+
+      const details = document.createElement('details');
+      details.style.cssText = 'text-align:left;color:#c5cbd0;line-height:1.7;';
+
+      const summary = document.createElement('summary');
+      summary.textContent = 'VIEW DESCRIPTION';
+      summary.style.cssText =
+        'color:#d9b45b;cursor:pointer;font-weight:bold;margin-bottom:10px;';
+
+      const description = document.createElement('p');
+      description.textContent = product.description;
+      description.style.cssText =
+        'white-space:pre-line;font-size:13px;margin-top:12px;';
+
+      details.appendChild(summary);
+      details.appendChild(description);
+
+      card.appendChild(image);
+      card.appendChild(name);
+      card.appendChild(details);
+      productGrid.appendChild(card);
+    });
+  }
+
+  showPanel('categoryPanel');
+} 
 </script>
 
 </body>
