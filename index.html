@@ -3676,6 +3676,14 @@ function closeCommunityModal() {
   modal.classList.remove("active");
   document.body.style.overflow = "";
 }
+   window.addEventListener("pageshow", function() {
+  const nav = document.querySelector("header nav");
+  if (nav) nav.classList.remove("open");
+
+  document.querySelectorAll(".nav-dropdown.open").forEach(function(menu) {
+    menu.classList.remove("open");
+  });
+});
 </script>
 </body>
 </html>
